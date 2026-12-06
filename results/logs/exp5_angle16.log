@@ -1,0 +1,16 @@
+amplitude-arm unitary vs Qiskit: max deviation 5.55e-16
+angle circuit, <Z_0> light cone: change from x_0..x_2 0.443, from x_3..x_7 3.3e-16
+[data] src_bytes bands: ['low', 'med']  (zeros: 39.2%)
+  parity weights evaluated (501s)
+  head weights evaluated (391s); stored head vs refit: max |coef diff| = 0.00e+00
+
+========================================================================
+EXP 5  matched encoding comparison  (internal accuracy, mean over seeds)
+========================================================================
+arm                           angle
+N  readout                         
+16 frozen_head_after_global  0.9466
+   global                    0.9190
+   head                      0.9655
+
+written to results/exp5_angle16.csv

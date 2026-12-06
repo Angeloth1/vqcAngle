@@ -20,11 +20,11 @@ Measure
   entangl* in the ansatz rule), as a sensitivity check.  OpenAlex lists some papers as several works (a preprint and
   a published version); the log also gives the shares with each title counted once.
 
-    python3 paper/analysis/bibliometric_components.py             # queries OpenAlex (network), ~1 min
-    python3 paper/analysis/bibliometric_components.py --recount   # no network: every value, from the stored corpus
+    python3 analysis/bibliometric_components.py             # queries OpenAlex (network), ~1 min
+    python3 analysis/bibliometric_components.py --recount   # no network: every value, from the stored corpus
 
-Writes paper/tables/bibliometric_corpus.csv (Dataset S1: one row per record, with its citation count, rank and flags),
-paper/tables/bibliometric_summary.csv and paper/tables/bibliometric_log.txt.  Citation counts change daily; the corpus
+Writes tables/bibliometric_corpus.csv (Dataset S1: one row per record, with its citation count, rank and flags),
+tables/bibliometric_summary.csv and tables/bibliometric_log.txt.  Citation counts change daily; the corpus
 records the retrieval date.  --recount reads only the corpus, prints the log and checks it against
 bibliometric_summary.csv; it writes no file.
 """

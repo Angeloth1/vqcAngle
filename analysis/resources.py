@@ -17,7 +17,7 @@ Two connectivity assumptions:
 Amplitude state preparation is data dependent in principle, so it is transpiled for real records
 (first 25 test vectors) and the median and range are reported.
 
-Run:  .venv/bin/python paper/analysis/resources.py
+Run:  .venv/bin/python analysis/resources.py
 """
 from __future__ import annotations
 
@@ -32,11 +32,11 @@ from qiskit.circuit.library import StatePreparation, n_local, real_amplitudes
 from qiskit.transpiler import CouplingMap
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
+ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
 from qids.data import load_arrays                                    # noqa: E402
 
-OUT = ROOT / "paper" / "tables"
+OUT = ROOT / "tables"
 OUT.mkdir(parents=True, exist_ok=True)
 BASIS = ["cx", "rz", "sx", "x"]  # kept for reference; see BASES
 SEED_T = 7

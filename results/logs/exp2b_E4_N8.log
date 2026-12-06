@@ -1,0 +1,12 @@
+[data] src_bytes bands: ['low', 'med']  (zeros: 39.2%)
+  E4 N=8 seed 0 amplitude: CV picks C = 1000
+  E4 N=8 seed 0 angle_ry: CV picks C = 3162.28
+  E4 N=8 seed 1 amplitude: CV picks C = 1000
+  E4 N=8 seed 1 angle_ry: CV picks C = 316.228
+  E4 N=8 seed 2 amplitude: CV picks C = 3162.28
+  E4 N=8 seed 2 angle_ry: CV picks C = 3162.28
+  E4 N=8 seed 3 amplitude: CV picks C = 1000
+  E4 N=8 seed 3 angle_ry: CV picks C = 100
+  E4 N=8 seed 4 amplitude: CV picks C = 10000
+  E4 N=8 seed 4 angle_ry: CV picks C = 3162.28
+(327s)

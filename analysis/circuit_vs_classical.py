@@ -6,10 +6,10 @@ For every N, metric and circuit arm, the circuit is compared, paired by seed (sa
   * the fidelity-kernel SVM of its own encoding, C = 1 and C = 100 (the attainable reference)
 The 16-qubit angle circuit exists for seed 0 only; it is compared with the seed-0 value of each baseline.
 
-    .venv/bin/python paper/analysis/circuit_vs_classical.py
+    .venv/bin/python analysis/circuit_vs_classical.py
 
-Reads  paper/tables/exp5_all_rows.csv  (written by analyze_gapfill.py).
-Writes paper/tables/exp5_circuit_vs_classical.csv and paper/tables/circuit_vs_classical_log.txt.
+Reads  tables/exp5_all_rows.csv  (written by analyze_gapfill.py).
+Writes tables/exp5_circuit_vs_classical.csv and tables/circuit_vs_classical_log.txt.
 Differences are in accuracy points (x 100); positive = circuit above the baseline.
 """
 from __future__ import annotations

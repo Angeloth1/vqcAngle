@@ -13,7 +13,7 @@ Purpose
    permuted feature matrix.
 3. Report record-level bootstrap intervals for the single-seed accuracies.
 
-Nothing is retrained. Run:  .venv/bin/python paper/analysis/notebook_recheck.py
+Nothing is retrained. Run:  .venv/bin/python analysis/notebook_recheck.py
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ from sklearn.metrics import roc_auc_score
 from sklearn.svm import SVC
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
+ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "notebook"))
 sys.path.insert(0, str(HERE))
@@ -37,7 +37,7 @@ from qids.data import load_arrays, subsample                  # noqa: E402
 from stats_utils import boot_acc_ci, wilson                   # noqa: E402
 
 CK = ROOT / "notebook" / "ckpt"
-OUT = ROOT / "paper" / "tables"
+OUT = ROOT / "tables"
 OUT.mkdir(parents=True, exist_ok=True)
 CFG = dict(reps=2, angle_scale=0.25, m_train=2000, m_eval=2000, max_weight=2, seed=0)
 LOG = []

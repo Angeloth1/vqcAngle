@@ -1,0 +1,17 @@
+[data] src_bytes bands: ['low', 'med']  (zeros: 39.2%)
+  E2 N=16 seed 0 amplitude: CV picks C = 1000
+  E2 N=16 seed 0 angle_ry: CV picks C = 316.228
+  E2 N=16 seed 0 angle_phase: CV picks C = 31.6228
+  E2 N=16 seed 1 amplitude: CV picks C = 3162.28
+  E2 N=16 seed 1 angle_ry: CV picks C = 100
+  E2 N=16 seed 1 angle_phase: CV picks C = 100
+  E2 N=16 seed 2 amplitude: CV picks C = 1000
+  E2 N=16 seed 2 angle_ry: CV picks C = 3162.28
+  E2 N=16 seed 2 angle_phase: CV picks C = 316.228
+  E2 N=16 seed 3 amplitude: CV picks C = 10000
+  E2 N=16 seed 3 angle_ry: CV picks C = 3162.28
+  E2 N=16 seed 3 angle_phase: CV picks C = 316.228
+  E2 N=16 seed 4 amplitude: CV picks C = 1000
+  E2 N=16 seed 4 angle_ry: CV picks C = 1000
+  E2 N=16 seed 4 angle_phase: CV picks C = 100
+(130s)

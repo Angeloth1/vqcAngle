@@ -31,9 +31,9 @@ b_classifier_level,amplitude,16,4,frozen head,0.9148243699146656,0.0034355716720
 b_classifier_level,amplitude,16,4,global parity,0.8884699345108157,0.007543789564893114,SD over 5 seeds
 b_classifier_level,amplitude,16,4,co-trained head,0.9487993649533639,0.004025692156201819,SD over 5 seeds
 b_classifier_level,amplitude,16,4,qubit-0 parity,0.8793411391149037,0.018107596327933198,SD over 5 seeds
-b_classifier_level,angle,16,16,frozen head,0.946616392141298,,single seed (0)
-b_classifier_level,angle,16,16,global parity,0.919031553879738,,single seed (0)
-b_classifier_level,angle,16,16,co-trained head,0.9654693391545942,,single seed (0)
+b_classifier_level,angle,16,16,frozen head,0.9530859297479658,0.006046440963842048,SD over 5 seeds
+b_classifier_level,angle,16,16,global parity,0.9128001587616591,0.009449528422861894,SD over 5 seeds
+b_classifier_level,angle,16,16,co-trained head,0.9622544155586426,0.0020354644024541957,SD over 5 seeds
 a_encoding_level,amplitude,16,4,"fidelity-kernel SVM, C=1",0.961897201825759,0.0024826346503664604,SD over 5 seeds
 a_encoding_level,amplitude,16,4,"fidelity-kernel SVM, C=100",0.974161539988093,0.0008808232197329745,SD over 5 seeds
 a_encoding_level,angle_ry,16,16,"fidelity-kernel SVM, C=1",0.9589204207183964,0.0012472519438357643,SD over 5 seeds

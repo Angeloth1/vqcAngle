@@ -8,12 +8,12 @@ Extra contrasts needed for Sec. 3.1 and Sec. 4.1 (run after analyze_results.py).
 import sys
 from pathlib import Path
 import numpy as np, pandas as pd
-HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]
+HERE = Path(__file__).resolve().parent; ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import published_ref1 as P1
 from stats_utils import msd, welch, welch_summary, diff_ci_welch, hedges_g, hedges_g_summary
 
-R = ROOT / "results"; T = ROOT / "paper" / "tables"
+R = ROOT / "results"; T = ROOT / "tables"
 e1 = pd.read_csv(R / "exp1_readout.csv"); e4 = pd.read_csv(R / "exp4_capacity.csv")
 e2 = pd.concat([pd.read_csv(R / "exp2_geometry.csv"), pd.read_csv(R / "exp2_C100.csv")])
 

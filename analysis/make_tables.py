@@ -7,7 +7,7 @@ outputs, so that no number in a table is typed by hand.
   figure data: fig1_data.csv
 
 Run after analyze_results.py, notebook_recheck.py (both stages) and resources.py:
-    .venv/bin/python paper/analysis/make_tables.py
+    .venv/bin/python analysis/make_tables.py
 """
 from __future__ import annotations
 
@@ -18,14 +18,14 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
+ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import published_ref1 as P1                                                         # noqa: E402
 from stats_utils import (diff_ci_welch, hedges_g_summary, msd, paired, welch,        # noqa: E402
                          welch_summary)
 
 R = ROOT / "results"
-T = ROOT / "paper" / "tables"
+T = ROOT / "tables"
 MD = T / "md"
 MD.mkdir(parents=True, exist_ok=True)
 
@@ -59,7 +59,8 @@ e1 = pd.read_csv(R / "exp1_readout.csv")
 e2 = pd.concat([pd.read_csv(R / "exp2_geometry.csv"), pd.read_csv(R / "exp2_C100.csv")], ignore_index=True)
 e3 = pd.read_csv(R / "exp3_norm_v2.csv")          # superset of exp3_norm.csv (identical common rows) + depth control
 e4 = pd.read_csv(R / "exp4_capacity.csv")
-e5 = pd.concat([pd.read_csv(R / "exp5_matched.csv"), pd.read_csv(R / "exp5_angle16.csv")], ignore_index=True)
+from e5_rows import angle16_rows                                            # noqa: E402
+e5 = pd.concat([pd.read_csv(R / "exp5_matched.csv"), angle16_rows(R)], ignore_index=True)
 e6 = pd.read_csv(R / "exp6_depth_readout.csv")
 a2 = pd.DataFrame(P1.A2, columns=P1.A2_COLUMNS)
 

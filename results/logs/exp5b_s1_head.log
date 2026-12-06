@@ -1,0 +1,4 @@
+[data] src_bytes bands: ['low', 'med']  (zeros: 39.2%)
+[seed 1 head] training, maxiter 400
+[seed 1 head] done in 12.78 h, loss 0.081676, internal 0.9623
+(47785s)

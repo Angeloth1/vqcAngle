@@ -34,12 +34,12 @@ E5 circuits against classical models on the same inputs (paired by seed; points;
   8 amplitude q0           logreg_xhat               5   0.8814   0.9403   -5.90     [-7.91,-3.89]   0.001
   8 amplitude q0           kernel_amplitude C=1      5   0.8814   0.9446   -6.32     [-8.31,-4.33]  <0.001
   8 amplitude q0           kernel_amplitude C=100    5   0.8814   0.9679   -8.66    [-10.32,-6.99]  <0.001
- 16 angle head             logreg_x                  1   0.9655   0.9555   +0.99                       n/a
- 16 angle head             kernel_angle_ry C=1       1   0.9655   0.9591   +0.64                       n/a
- 16 angle head             kernel_angle_ry C=100     1   0.9655   0.9813   -1.59                       n/a
- 16 angle global           logreg_x                  1   0.9190   0.9555   -3.65                       n/a
- 16 angle global           kernel_angle_ry C=1       1   0.9190   0.9591   -4.01                       n/a
- 16 angle global           kernel_angle_ry C=100     1   0.9190   0.9813   -6.23                       n/a
+ 16 angle head             logreg_x                  5   0.9623   0.9557   +0.65     [+0.25,+1.06]   0.011
+ 16 angle head             kernel_angle_ry C=1       5   0.9623   0.9589   +0.33     [+0.05,+0.62]   0.032
+ 16 angle head             kernel_angle_ry C=100     5   0.9623   0.9810   -1.87     [-2.11,-1.64]  <0.001
+ 16 angle global           logreg_x                  5   0.9128   0.9557   -4.29     [-5.20,-3.38]  <0.001
+ 16 angle global           kernel_angle_ry C=1       5   0.9128   0.9589   -4.61     [-5.64,-3.58]  <0.001
+ 16 angle global           kernel_angle_ry C=100     5   0.9128   0.9810   -6.82     [-8.03,-5.61]  <0.001
  16 amplitude head         logreg_xhat               5   0.9488   0.9467   +0.21     [-0.99,+1.40]   0.657
  16 amplitude head         kernel_amplitude C=1      5   0.9488   0.9619   -1.31     [-1.91,-0.71]   0.004
  16 amplitude head         kernel_amplitude C=100    5   0.9488   0.9742   -2.54     [-2.93,-2.15]  <0.001
@@ -82,12 +82,12 @@ E5 circuits against classical models on the same inputs (paired by seed; points;
   8 amplitude q0           logreg_xhat               5   0.7840   0.7959   -1.19     [-8.99,+6.60]   0.693
   8 amplitude q0           kernel_amplitude C=1      5   0.7840   0.7913   -0.73     [-7.71,+6.25]   0.786
   8 amplitude q0           kernel_amplitude C=100    5   0.7840   0.8275   -4.36    [-11.10,+2.39]   0.147
- 16 angle head             logreg_x                  1   0.7447   0.7585   -1.38                       n/a
- 16 angle head             kernel_angle_ry C=1       1   0.7447   0.7490   -0.43                       n/a
- 16 angle head             kernel_angle_ry C=100     1   0.7447   0.7460   -0.12                       n/a
- 16 angle global           logreg_x                  1   0.7824   0.7585   +2.39                       n/a
- 16 angle global           kernel_angle_ry C=1       1   0.7824   0.7490   +3.34                       n/a
- 16 angle global           kernel_angle_ry C=100     1   0.7824   0.7460   +3.65                       n/a
+ 16 angle head             logreg_x                  5   0.7495   0.7518   -0.23     [-1.49,+1.03]   0.641
+ 16 angle head             kernel_angle_ry C=1       5   0.7495   0.7606   -1.10     [-1.88,-0.33]   0.017
+ 16 angle head             kernel_angle_ry C=100     5   0.7495   0.7725   -2.30     [-4.59,+0.00]   0.050
+ 16 angle global           logreg_x                  5   0.7734   0.7518   +2.16     [-0.12,+4.45]   0.058
+ 16 angle global           kernel_angle_ry C=1       5   0.7734   0.7606   +1.29     [-1.74,+4.31]   0.303
+ 16 angle global           kernel_angle_ry C=100     5   0.7734   0.7725   +0.10     [-3.17,+3.37]   0.939
  16 amplitude head         logreg_xhat               5   0.8069   0.7698   +3.71     [+1.91,+5.50]   0.005
  16 amplitude head         kernel_amplitude C=1      5   0.8069   0.8147   -0.79     [-2.87,+1.30]   0.354
  16 amplitude head         kernel_amplitude C=100    5   0.8069   0.7997   +0.72     [-1.15,+2.59]   0.347
@@ -130,12 +130,12 @@ E5 circuits against classical models on the same inputs (paired by seed; points;
   8 amplitude q0           logreg_xhat               5   0.6200   0.4932  +12.68    [+3.91,+21.46]   0.016
   8 amplitude q0           kernel_amplitude C=1      5   0.6200   0.6362   -1.63     [-8.54,+5.29]   0.550
   8 amplitude q0           kernel_amplitude C=100    5   0.6200   0.5563   +6.36    [-2.86,+15.59]   0.128
- 16 angle head             logreg_x                  1   0.3001   0.4158  -11.57                       n/a
- 16 angle head             kernel_angle_ry C=1       1   0.3001   0.3486   -4.85                       n/a
- 16 angle head             kernel_angle_ry C=100     1   0.3001   0.2321   +6.80                       n/a
- 16 angle global           logreg_x                  1   0.3833   0.4158   -3.25                       n/a
- 16 angle global           kernel_angle_ry C=1       1   0.3833   0.3486   +3.46                       n/a
- 16 angle global           kernel_angle_ry C=100     1   0.3833   0.2321  +15.11                       n/a
+ 16 angle head             logreg_x                  5   0.3049   0.3899   -8.50    [-11.07,-5.94]  <0.001
+ 16 angle head             kernel_angle_ry C=1       5   0.3049   0.3329   -2.80     [-5.88,+0.29]   0.066
+ 16 angle head             kernel_angle_ry C=100     5   0.3049   0.3502   -4.53    [-15.22,+6.17]   0.305
+ 16 angle global           logreg_x                  5   0.3717   0.3899   -1.82    [-10.57,+6.93]   0.595
+ 16 angle global           kernel_angle_ry C=1       5   0.3717   0.3329   +3.89    [-3.65,+11.42]   0.226
+ 16 angle global           kernel_angle_ry C=100     5   0.3717   0.3502   +2.16    [-9.97,+14.29]   0.647
  16 amplitude head         logreg_xhat               5   0.6001   0.4957  +10.43    [+1.46,+19.41]   0.032
  16 amplitude head         kernel_amplitude C=1      5   0.6001   0.5632   +3.69     [-1.99,+9.36]   0.145
  16 amplitude head         kernel_amplitude C=100    5   0.6001   0.4524  +14.77    [+6.79,+22.74]   0.007
@@ -147,5 +147,5 @@ E5 circuits against classical models on the same inputs (paired by seed; points;
  16 amplitude q0           kernel_amplitude C=100    5   0.6060   0.4524  +15.36    [+6.11,+24.61]   0.010
 
 -- novel recall of the co-trained head minus the nearest-neighbour attack share (points, mean over seeds)
-  angle     N=4: recall 0.451  share 0.389  diff +6.2 | N=8: recall 0.299  share 0.361  diff -6.2 | N=16: recall 0.300  share 0.370  diff -7.0  (seed 0)
+  angle     N=4: recall 0.451  share 0.389  diff +6.2 | N=8: recall 0.299  share 0.361  diff -6.2 | N=16: recall 0.305  share 0.380  diff -7.5
   amplitude N=4: recall 0.605  share 0.412  diff +19.3 | N=8: recall 0.550  share 0.393  diff +15.7 | N=16: recall 0.600  share 0.395  diff +20.5

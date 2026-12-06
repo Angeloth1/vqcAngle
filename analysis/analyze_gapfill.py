@@ -2,9 +2,9 @@
 Statistics for the gap-filling runs (exp5 matched sweep, exp6 depth x readout, exp3b depth control),
 plus the reproduction checks that tie them to the earlier result files.
 
-    .venv/bin/python paper/analysis/analyze_gapfill.py
+    .venv/bin/python analysis/analyze_gapfill.py
 
-Writes CSV tables to paper/tables/ and a log to paper/tables/gapfill_log.txt.
+Writes CSV tables to tables/ and a log to tables/gapfill_log.txt.
 """
 from __future__ import annotations
 
@@ -21,9 +21,9 @@ sys.path.insert(0, str(HERE))
 import published_ref1 as P1                                                  # noqa: E402
 from stats_utils import msd, paired, welch_summary, hedges_g_summary         # noqa: E402
 
-ROOT = HERE.parents[1]
+ROOT = HERE.parent
 RES = ROOT / "results"
-OUT = ROOT / "paper" / "tables"
+OUT = ROOT / "tables"
 OUT.mkdir(parents=True, exist_ok=True)
 LOG = []
 
@@ -64,14 +64,22 @@ def checks():
         d = float(np.abs(np.array(th[key]["theta"]) - np.array(ck["theta"])).max())
         say(f"exp5 {key} vs notebook fit_n8_s0_{mode}: max |d theta| = {d:.2e}; loss {th[key]['loss']:.6f} vs {ck['loss']:.6f}")
 
+    # exp5b N=16 seed-0 retrain (if run) vs notebook checkpoints and exp5_angle16.csv
+    b = RES / "exp5b_angle16_seeds.csv"
+    if b.exists():
+        b, a = pd.read_csv(b), pd.read_csv(RES / "exp5_angle16.csv")
+        m = a.merge(b[b.seed == 0], on=["seed", "readout"], suffixes=("_nb", "_5b"))
+        for k in ("internal", "kddtest", "novel_recall"):
+            say(f"exp5b N=16 seed-0 retrain vs notebook rows, {k:13s}: {len(m)} rows, max |diff| = {(m[k + '_nb'] - m[k + '_5b']).abs().max():.2e}")
+        say(f"exp5b N=16 seeds: {sorted(b.seed.unique())}")
+
 
 # ====================================================================================== exp5
 def exp5():
     say("\n" + "=" * 100 + "\nEXP5  matched encoding comparison\n" + "=" * 100)
     d = pd.read_csv(RES / "exp5_matched.csv")
-    a16 = RES / "exp5_angle16.csv"
-    if a16.exists():
-        d = pd.concat([d, pd.read_csv(a16)], ignore_index=True)
+    from e5_rows import angle16_rows
+    d = pd.concat([d, angle16_rows(RES)], ignore_index=True)
     d.to_csv(OUT / "exp5_all_rows.csv", index=False)
 
     rows = []

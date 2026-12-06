@@ -13,7 +13,7 @@ Measurements, N = 8 and 16, seed 0 (the exp5 training subsample):
   * recall on novel records, binned by that similarity, for the exp5 co-trained-head circuits of both arms
     (weights from results/exp5_thetas.json at N = 8; the notebook checkpoint at N = 16 for the angle arm)
 
-    .venv/bin/python paper/analysis/novel_mechanism.py
+    .venv/bin/python analysis/novel_mechanism.py
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
+ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "notebook"))
 import angle_fast_v2 as AF                                          # noqa: E402
@@ -34,7 +34,7 @@ from novel_ref1 import novel_mask_ref1                              # noqa: E402
 from qids.data import _read, load_arrays, subsample                 # noqa: E402
 from qids.fastsim import fidelity_kernel                            # noqa: E402
 
-OUT = ROOT / "paper" / "tables"
+OUT = ROOT / "tables"
 LOG = []
 
 

@@ -1,0 +1,50 @@
+====================================================================================================
+Attainable reference against C (internal accuracy, mean over five seeds)
+====================================================================================================
+setting    encoding  N  ref_C1  ref_C100  ref_cv  ref_cv_sd                                cv_C  n_cv_ge_100  cv_minus_C100_pts  cv_minus_C1_pts
+     E2   amplitude  4  0.8939    0.8929  0.8937     0.0042                10 10 10 31.6228 100            1             0.0800          -0.0200
+     E2   amplitude  8  0.9422    0.9679  0.9701     0.0035        1000 1000 1000 3162.28 10000            5             0.2200           2.7900
+     E2   amplitude 16  0.9606    0.9734  0.9745     0.0046        1000 1000 1000 3162.28 10000            5             0.1100           1.3900
+     E2 angle_phase  4  0.9328    0.9469  0.9506     0.0031   3162.28 3162.28 10000 10000 10000            5             0.3700           1.7800
+     E2 angle_phase  8  0.9656    0.9807  0.9814     0.0045              10 100 100 100 316.228            4             0.0700           1.5800
+     E2 angle_phase 16  0.9670    0.9836  0.9819     0.0029     31.6228 100 100 316.228 316.228            4            -0.1700           1.4900
+     E2    angle_ry  4  0.9312    0.9328  0.9468     0.0022   3162.28 3162.28 10000 10000 10000            5             1.4000           1.5600
+     E2    angle_ry  8  0.9541    0.9783  0.9798     0.0037 100 316.228 3162.28 3162.28 3162.28            5             0.1500           2.5700
+     E2    angle_ry 16  0.9573    0.9803  0.9802     0.0036    100 316.228 1000 3162.28 3162.28            5            -0.0100           2.2900
+     E4   amplitude  4  0.8978    0.8963  0.8972     0.0045                10 10 10 31.6228 100            1             0.0833          -0.0595
+     E4   amplitude  8  0.9446    0.9679  0.9698     0.0022        1000 1000 1000 3162.28 10000            5             0.1905           2.5283
+     E4   amplitude 16  0.9619    0.9742  0.9758     0.0026        1000 1000 1000 3162.28 10000            5             0.1627           1.3892
+     E4    angle_ry  4  0.9328    0.9350  0.9489     0.0016   3162.28 3162.28 10000 10000 10000            5             1.3892           1.6114
+     E4    angle_ry  8  0.9565    0.9786  0.9802     0.0016 100 316.228 3162.28 3162.28 3162.28            5             0.1588           2.3695
+     E4    angle_ry 16  0.9589    0.9810  0.9815     0.0018    100 316.228 1000 3162.28 3162.28            5             0.0516           2.2584
+
+CV chooses C >= 100 in 65 of 75 cases
+|CV - C=100| at most 0.37 points except angle-RY at N = 4 (+1.40, +1.39)
+CV - C=1 in E4: amplitude N=4: -0.06, amplitude N=8: +2.53, amplitude N=16: +1.39, angle_ry N=4: +1.61, angle_ry N=8: +2.37, angle_ry N=16: +2.26
+
+====================================================================================================
+E4: reference minus trained circuit, points (positive = circuit below its reference)
+====================================================================================================
+reference                               C=1  C=100    CV
+N  arm       readout                                    
+4  amplitude frozen_head_after_global  3.29   3.15  3.23
+             global                    7.36   7.22  7.30
+             head                      1.28   1.14  1.22
+   angle     frozen_head_after_global  0.53   0.75  2.14
+             global                    2.63   2.85  4.24
+             head                      0.30   0.52  1.91
+8  amplitude frozen_head_after_global  4.14   6.48  6.67
+             global                    7.13   9.47  9.66
+             head                      0.65   2.99  3.18
+   angle     frozen_head_after_global  0.62   2.83  2.99
+             global                    3.83   6.04  6.20
+             head                     -0.32   1.89  2.05
+16 amplitude frozen_head_after_global  4.71   5.93  6.10
+             global                    7.34   8.57  8.73
+             head                      1.31   2.54  2.70
+   angle     frozen_head_after_global  0.58   2.79  2.84
+             global                    4.61   6.82  6.87
+             head                     -0.33   1.87  1.92
+C=1  : global parity leaves 2.6 to 7.4 points, co-trained head -0.3 to 1.3
+C=100: global parity leaves 2.9 to 9.5 points, co-trained head 0.5 to 3.0
+CV   : global parity leaves 4.2 to 9.7 points, co-trained head 1.2 to 3.2

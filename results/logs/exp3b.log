@@ -1,0 +1,23 @@
+[data] src_bytes bands: ['low', 'med']  (zeros: 39.2%)
+  seed 0 done
+  seed 1 done
+  seed 2 done
+  seed 3 done
+  seed 4 done
+
+========================================================================
+EXP 3b  norm restoration with the depth-control arm
+========================================================================
+                           internal         kddtest         novel_recall        
+                               mean     std    mean     std         mean     std
+model                                                                           
+auc_of_norm_alone            0.8696  0.0000  0.7389  0.0000          NaN     NaN
+logreg_raw_x                 0.9563  0.0000  0.7533  0.0000       0.4038  0.0000
+logreg_xhat                  0.9512  0.0000  0.7634  0.0000       0.4789  0.0000
+logreg_xhat+norm             0.9494  0.0000  0.7637  0.0000       0.4715  0.0000
+vqc_amplitude+norm_5q_p25    0.8442  0.0398  0.6747  0.0958       0.5453  0.0766
+vqc_amplitude_4q_p24         0.8560  0.0294  0.7045  0.0593       0.6210  0.0866
+vqc_amplitude_4q_reps4_p20   0.8558  0.0351  0.7411  0.0911       0.6424  0.0804
+vqc_shuffled_norm_5q_p25     0.8237  0.0183  0.6557  0.0248       0.5782  0.0768
+
+written to results/exp3_norm_v2.csv

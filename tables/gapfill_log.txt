@@ -10,6 +10,10 @@ exp6 parity vs exp4 (reps 1/5/17), novel_recall_6 : 15 rows, max |diff| = 0.00e+
 exp6 parity vs exp4 (reps 1/5/17), train_acc      : 15 rows, max |diff| = 0.00e+00
 exp5 N8_s0_angle_global vs notebook fit_n8_s0_parity: max |d theta| = 0.00e+00; loss 0.295668 vs 0.295668
 exp5 N8_s0_angle_head vs notebook fit_n8_s0_head: max |d theta| = 0.00e+00; loss 0.111551 vs 0.111551
+exp5b N=16 seed-0 retrain vs notebook rows, internal     : 3 rows, max |diff| = 2.98e-03
+exp5b N=16 seed-0 retrain vs notebook rows, kddtest      : 3 rows, max |diff| = 1.35e-02
+exp5b N=16 seed-0 retrain vs notebook rows, novel_recall : 3 rows, max |diff| = 6.13e-03
+exp5b N=16 seeds: [np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4)]
 
 ====================================================================================================
 EXP5  matched encoding comparison
@@ -52,9 +56,9 @@ EXP5  matched encoding comparison
 16        amplitude                   global        5       4         0.8885       0.0075        0.7695             0.5352          0.8958
 16        amplitude                     head        5       4         0.9488       0.0040        0.8069             0.6001          0.9581
 16        amplitude                       q0        5       4         0.8793       0.0181        0.7451             0.6060          0.8912
-16            angle frozen_head_after_global        1      16         0.9466          NaN        0.7684             0.4539          0.9470
-16            angle                   global        1      16         0.9190          NaN        0.7824             0.3833          0.9140
-16            angle                     head        1      16         0.9655          NaN        0.7447             0.3001          0.9680
+16            angle frozen_head_after_global        5      16         0.9531       0.0060        0.7575             0.4004          0.9593
+16            angle                   global        5      16         0.9128       0.0094        0.7734             0.3717          0.9117
+16            angle                     head        5      16         0.9623       0.0020        0.7495             0.3049          0.9691
 16 kernel_amplitude                      C=1        5       4         0.9619       0.0025        0.8147             0.5632          0.9668
 16 kernel_amplitude                    C=100        5       4         0.9742       0.0009        0.7997             0.4524          0.9868
 16  kernel_angle_ry                      C=1        5      16         0.9589       0.0012        0.7606             0.3329          0.9675
@@ -74,9 +78,9 @@ EXP5  matched encoding comparison
  8     frozen_head_after_q0 internal  5 0.0544  0.0350 0.0738 0.0015  2.7828
  8 frozen_head_after_global internal  5 0.0472  0.0349 0.0595 0.0004  3.8075
  8                     head internal  5 0.0217  0.0126 0.0307 0.0026  2.3832
-16                   global internal  1 0.0393     NaN    NaN    NaN     NaN
-16 frozen_head_after_global internal  1 0.0304     NaN    NaN    NaN     NaN
-16                     head internal  1 0.0161     NaN    NaN    NaN     NaN
+16                   global internal  5 0.0243  0.0120 0.0366 0.0053  1.9664
+16 frozen_head_after_global internal  5 0.0383  0.0276 0.0489 0.0006  3.5800
+16                     head internal  5 0.0135  0.0086 0.0183 0.0015  2.7726
 
   KDDTest+ and novel:
  N                  readout       metric  n    diff   ci_lo   ci_hi      p       dz
@@ -100,12 +104,12 @@ EXP5  matched encoding comparison
  8 frozen_head_after_global novel_recall  5 -0.2520 -0.2832 -0.2208 0.0000  -8.0238
  8                     head      kddtest  5 -0.0384 -0.0670 -0.0098 0.0204  -1.3333
  8                     head novel_recall  5 -0.2511 -0.3474 -0.1549 0.0019  -2.5917
-16                   global      kddtest  1  0.0685     NaN     NaN    NaN      NaN
-16                   global novel_recall  1 -0.0658     NaN     NaN    NaN      NaN
-16 frozen_head_after_global      kddtest  1 -0.0468     NaN     NaN    NaN      NaN
-16 frozen_head_after_global novel_recall  1 -0.1301     NaN     NaN    NaN      NaN
-16                     head      kddtest  1 -0.0490     NaN     NaN    NaN      NaN
-16                     head novel_recall  1 -0.2532     NaN     NaN    NaN      NaN
+16                   global      kddtest  5  0.0039 -0.0575  0.0654 0.8674   0.0637
+16                   global novel_recall  5 -0.1635 -0.3090 -0.0180 0.0356  -1.1159
+16 frozen_head_after_global      kddtest  5 -0.0499 -0.0695 -0.0303 0.0021  -2.5318
+16 frozen_head_after_global novel_recall  5 -0.2109 -0.3032 -0.1186 0.0032  -2.2691
+16                     head      kddtest  5 -0.0574 -0.0779 -0.0368 0.0015  -2.7686
+16                     head novel_recall  5 -0.2951 -0.3887 -0.2016 0.0009  -3.1339
 
 -- N=16: angle (seed 0, notebook fits) against amplitude (5 seeds)
   global                     internal      angle s0 0.9190  amplitude s0 0.8797  amplitude 5 seeds 0.8885 ± 0.0075  (angle s0 - amp mean = +3.06 pts)
@@ -160,12 +164,12 @@ EXP5  matched encoding comparison
 16 amplitude C=100                   global  5  0.0857  0.0759  0.0955 0.0000
 16 amplitude C=100 frozen_head_after_global  5  0.0593  0.0547  0.0639 0.0000
 16 amplitude C=100                     head  5  0.0254  0.0215  0.0293 0.0001
-16     angle   C=1                   global  1  0.0401     NaN     NaN    NaN
-16     angle   C=1 frozen_head_after_global  1  0.0125     NaN     NaN    NaN
-16     angle   C=1                     head  1 -0.0064     NaN     NaN    NaN
-16     angle C=100                   global  1  0.0623     NaN     NaN    NaN
-16     angle C=100 frozen_head_after_global  1  0.0347     NaN     NaN    NaN
-16     angle C=100                     head  1  0.0159     NaN     NaN    NaN
+16     angle   C=1                   global  5  0.0461  0.0358  0.0564 0.0002
+16     angle   C=1 frozen_head_after_global  5  0.0058 -0.0016  0.0133 0.0959
+16     angle   C=1                     head  5 -0.0033 -0.0062 -0.0005 0.0321
+16     angle C=100                   global  5  0.0682  0.0561  0.0803 0.0001
+16     angle C=100 frozen_head_after_global  5  0.0279  0.0204  0.0354 0.0005
+16     angle C=100                     head  5  0.0187  0.0164  0.0211 0.0000
 
 -- share of the parity-to-reference distance closed by the head (C = 1, global parity)
   N= 4 amplitude ref 0.8978  parity 0.8242  frozen head 0.8649  co-trained 0.8849  | gap +7.36 pts; frozen closes +4.07 (55%), co-trained closes +6.08 (83%)
@@ -173,7 +177,7 @@ EXP5  matched encoding comparison
   N= 8 amplitude ref 0.9446  parity 0.8732  frozen head 0.9032  co-trained 0.9380  | gap +7.13 pts; frozen closes +2.99 (42%), co-trained closes +6.48 (91%)
   N= 8 angle     ref 0.9565  parity 0.9182  frozen head 0.9503  co-trained 0.9597  | gap +3.83 pts; frozen closes +3.21 (84%), co-trained closes +4.15 (108%)
   N=16 amplitude ref 0.9619  parity 0.8885  frozen head 0.9148  co-trained 0.9488  | gap +7.34 pts; frozen closes +2.64 (36%), co-trained closes +6.03 (82%)
-  N=16 angle     ref 0.9591  parity 0.9190  frozen head 0.9466  co-trained 0.9655  | gap +4.01 pts; frozen closes +2.76 (69%), co-trained closes +4.64 (116%)
+  N=16 angle     ref 0.9589  parity 0.9128  frozen head 0.9531  co-trained 0.9623  | gap +4.61 pts; frozen closes +4.03 (87%), co-trained closes +4.95 (107%)
 
 -- kernel reference: full internal test set (exp5) vs 2,000-record test subsample (exp2), C=1 and 100
   N= 4 amplitude  C=    1: exp5 0.8978 ± 0.0018   exp2 0.8939 ± 0.0029   diff +0.39 pts

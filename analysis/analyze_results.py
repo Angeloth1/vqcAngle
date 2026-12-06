@@ -2,9 +2,9 @@
 Statistics for every experiment in results/*.csv, plus the anchor comparison against the published
 control paper [1]. Run from anywhere:
 
-    .venv/bin/python paper/analysis/analyze_results.py
+    .venv/bin/python analysis/analyze_results.py
 
-Writes CSV tables to paper/tables/ and prints a readable log. Every number that appears in the
+Writes CSV tables to tables/ and prints a readable log. Every number that appears in the
 manuscript's Results section is produced here (or in notebook_recheck.py / resources.py).
 """
 from __future__ import annotations
@@ -22,9 +22,9 @@ import published_ref1 as P1                                  # noqa: E402
 from stats_utils import (diff_ci_welch, fmt, hedges_g_summary, msd, paired,    # noqa: E402
                          one_sample_vs_constant, welch_summary)
 
-ROOT = HERE.parents[1]
+ROOT = HERE.parent
 RES = ROOT / "results"
-OUT = ROOT / "paper" / "tables"
+OUT = ROOT / "tables"
 OUT.mkdir(parents=True, exist_ok=True)
 pd.set_option("display.width", 220, "display.max_columns", 40, "display.max_rows", 400)
 

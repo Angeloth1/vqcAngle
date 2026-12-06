@@ -10,3 +10,9 @@ data/
 # a single file, and a wildcard pattern
 .env
 *.log
+
+# generated Markdown tables
+tables/md/
+
+# but keep the experiment run logs
+!results/logs/*.log
