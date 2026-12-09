@@ -48,12 +48,16 @@ The paper numbers its experiments E1-E7; the scripts keep their original numberi
 | Table 4 | first-order noise estimate on three processors (published error rates, quoted with their sources in the script) | `analysis/noise_estimate.py` | `tables/noise_estimate.csv`, `tables/noise_estimate_log.txt` |
 | E2/E4 references | the empirical reference against the SVM soft margin C, and C chosen by cross-validation (the primary reference of the paper) | `exp2b_reference_c_sweep.py` | `results/exp2b_c_sweep.csv` |
 
-### Controls of the revision (Appendix B of the paper)
+### Controls of the revision (Appendix A of the paper)
 
 The paper uses the reference with C chosen by five-fold cross-validation on the training records as its primary
 reference; C = 1 and C = 100 are a sensitivity analysis. Every analysis of the controls below is in
 `analysis/r3_robustness.py` (writes `tables/r3_*.csv` and `tables/r3_robustness_log.txt`), and
 `analysis/r3_figure_data.py` prints the reference values of Figures 3b to 7 and Table 3 (`tables/r3_figure_data.txt`).
+Appendix A of the paper summarizes the controls in two tables (A1: the reference with three choices of C; A2: recall
+per novel attack type); the full table of every control is the matching `tables/r3_*.csv`. Every p-value of the paper
+is listed with its test in `tables/pvalue_index.csv` and, for the controls of the revision, in
+`tables/r3_robustness_log.txt`.
 
 | Paper | What it measures | Script | Result file(s) |
 |---|---|---|---|
