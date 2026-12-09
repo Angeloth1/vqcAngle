@@ -1,5 +1,5 @@
 """
-Sensitivity of the attainable reference to the SVM soft margin C (Reviewer 1, comment 2).
+Sensitivity of the empirical reference to the SVM soft margin C (Reviewer 1, comment 2).
 
 Reads  results/exp2b_c_sweep.csv   (exp2b_reference_c_sweep.py: 13 values of C, and C chosen by five-fold
                                     cross-validation on the 2,000 training records of each seed)
@@ -38,7 +38,7 @@ def say(*a):
 d = pd.read_csv(ROOT / "results" / "exp2b_c_sweep.csv")
 cv = d[d.cv_choice]
 
-say("=" * 100 + "\nAttainable reference against C (internal accuracy, mean over five seeds)\n" + "=" * 100)
+say("=" * 100 + "\nEmpirical reference against C (internal accuracy, mean over five seeds)\n" + "=" * 100)
 rows = []
 for (st, enc, N), g in d.groupby(["setting", "encoding", "N"]):
     c = cv[(cv.setting == st) & (cv.encoding == enc) & (cv.N == N)]

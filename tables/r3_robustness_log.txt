@@ -1,0 +1,548 @@
+
+====================================================================================================
+E1: reference with C chosen by cross-validation on the 20,153 training records
+====================================================================================================
+         C  cv_acc  internal  kddtest  novel_recall  n_sv  cv_choice
+    0.0100  0.9332    0.9297   0.7983        0.6015  6503      False
+    0.0316  0.9498    0.9502   0.7911        0.5541  4520      False
+    0.1000  0.9643    0.9633   0.8043        0.5456  3157      False
+    0.3162  0.9694    0.9669   0.8010        0.4989  2330      False
+    1.0000  0.9718    0.9700   0.7945        0.4488  1839      False
+    3.1623  0.9767    0.9774   0.7912        0.4262  1538      False
+   10.0000  0.9798    0.9790   0.7885        0.4096  1302      False
+   31.6228  0.9826    0.9827   0.7893        0.4176  1124      False
+  100.0000  0.9847    0.9835   0.7898        0.4323   976      False
+  316.2278  0.9868    0.9841   0.7933        0.4456   860      False
+ 1000.0000  0.9870    0.9851   0.7934        0.4531   774      False
+ 3162.2777  0.9879    0.9853   0.7912        0.4539   716      False
+10000.0000  0.9882    0.9851   0.8008        0.5045   678       True
+CV picks C = 10000; references: CV 0.9851, C=1 0.9700, C=100 0.9835
+                       readout  internal     sd  gap_CV  gap_C=1  gap_C=100  gain_over_parity  share_of_parity_gap_closed_CV
+         cotrained/linear_head    0.9481 0.0068  3.6991   2.1909     3.5404            9.2082                        71.3407
+       frozen_theta/best_fixed    0.8921 0.0090  9.2995   7.7912     9.1407            3.6079                        27.9520
+    frozen_theta/global_parity    0.5400 0.1354 44.5088  43.0006    44.3501          -31.6015                      -244.8339
+      frozen_theta/linear_head    0.9078 0.0071  7.7357   6.2274     7.5769            5.1717                        40.0677
+         frozen_theta/mlp_head    0.9829 0.0015  0.2183  -1.2899     0.0595           12.6890                        98.3087
+           frozen_theta/parity    0.8560 0.0294 12.9073  11.3991    12.7486            0.0000                         0.0000
+      reference/logreg_on_xhat    0.9512 0.0000  3.3935   1.8853     3.2348            9.5138                        73.7085
+        cotrained/cotrained_q0    0.9049 0.0156  8.0175   6.5092     7.8587            4.8899                        37.8844
+frozen_theta/calibrated_global    0.6177 0.0975 36.7414  35.2332    36.5827          -23.8341                      -184.6556
+    frozen_theta/calibrated_q0    0.8756 0.0248 10.9546   9.4463    10.7958            1.9528                        15.1292
+
+====================================================================================================
+E4: distance of each circuit from its reference with C chosen by cross-validation (internal, points)
+====================================================================================================
+ N       arm                  readout  ref_cv  circuit   gap  gap_sd  closed_pct
+ 4 amplitude                   global   0.897    0.824 7.299   3.295         NaN
+ 4 amplitude frozen_head_after_global   0.897    0.865 3.231   3.528      55.737
+ 4 amplitude                     head   0.897    0.885 1.222   0.473      83.252
+ 4     angle                   global   0.949    0.906 4.243   2.414         NaN
+ 4     angle frozen_head_after_global   0.949    0.927 2.143   0.209      49.486
+ 4     angle                     head   0.949    0.930 1.913   0.179      54.911
+ 8 amplitude                   global   0.970    0.873 9.661   1.158         NaN
+ 8 amplitude frozen_head_after_global   0.970    0.903 6.668   0.689      30.978
+ 8 amplitude                     head   0.970    0.938 3.179   0.640      67.091
+ 8     angle                   global   0.980    0.918 6.200   1.166         NaN
+ 8     angle frozen_head_after_global   0.980    0.950 2.989   0.463      51.793
+ 8     angle                     head   0.980    0.960 2.048   0.251      66.965
+16 amplitude                   global   0.976    0.888 8.732   0.887         NaN
+16 amplitude frozen_head_after_global   0.976    0.915 6.096   0.553      30.182
+16 amplitude                     head   0.976    0.949 2.699   0.335      69.091
+16     angle                   global   0.982    0.913 6.870   0.979         NaN
+16     angle frozen_head_after_global   0.982    0.953 2.842   0.683      58.637
+16     angle                     head   0.982    0.962 1.925   0.139      71.982
+N=4: reference angle - amplitude (CV) +5.18 [+4.56, +5.79] p=1.99e-05; head angle - amplitude +4.49 [+4.11, +4.86] p=4.77e-06
+      angle head - reference(CV) -1.91 [-2.14, -1.69] p=1.84e-05; amplitude head - reference(CV) -1.22 [-1.81, -0.64] p=0.00445
+      KDDTest+ head angle - amplitude -6.22 [-6.80, -5.63] p=7.84e-06; novel -15.42 [-19.00, -11.84] p=0.00028
+      reference(CV) KDDTest+ angle 0.7503 amplitude 0.8375; novel angle 0.4135 amplitude 0.6531
+N=8: reference angle - amplitude (CV) +1.04 [+0.74, +1.33] p=0.000631; head angle - amplitude +2.17 [+1.26, +3.07] p=0.00264
+      angle head - reference(CV) -2.05 [-2.36, -1.74] p=5.32e-05; amplitude head - reference(CV) -3.18 [-3.97, -2.38] p=0.000373
+      KDDTest+ head angle - amplitude -3.84 [-6.70, -0.98] p=0.0204; novel -25.11 [-34.74, -15.49] p=0.00193
+      reference(CV) KDDTest+ angle 0.7791 amplitude 0.8156; novel angle 0.3575 amplitude 0.4816
+N=16: reference angle - amplitude (CV) +0.57 [+0.40, +0.74] p=0.000722; head angle - amplitude +1.35 [+0.86, +1.83] p=0.00149
+      angle head - reference(CV) -1.92 [-2.10, -1.75] p=6.46e-06; amplitude head - reference(CV) -2.70 [-3.12, -2.28] p=5.6e-05
+      KDDTest+ head angle - amplitude -5.74 [-7.79, -3.68] p=0.0015; novel -29.51 [-38.87, -20.16] p=0.000936
+      reference(CV) KDDTest+ angle 0.7722 amplitude 0.7913; novel angle 0.3411 amplitude 0.4152
+
+E2 references with CV-chosen C (internal, 2,000 records):
+                  mean     std
+N  encoding                   
+4  amplitude    0.8937  0.0042
+   angle_phase  0.9506  0.0031
+   angle_ry     0.9468  0.0022
+8  amplitude    0.9701  0.0035
+   angle_phase  0.9814  0.0045
+   angle_ry     0.9798  0.0037
+16 amplitude    0.9745  0.0046
+   angle_phase  0.9819  0.0029
+   angle_ry     0.9802  0.0036
+
+====================================================================================================
+E4 readout-size control: angle circuits with restricted heads (internal, KDDTest+, novel recall)
+====================================================================================================
+                                                            internal  kddtest  novel_recall
+N readout                  head    n_features params_total                                 
+4 frozen_head_after_global matched 3          16              0.9134   0.7620        0.4984
+                           single  5          18              0.9238   0.7618        0.4921
+  head                     matched 3          16              0.9311   0.7535        0.4470
+                           single  5          18              0.9312   0.7526        0.4400
+8 frozen_head_after_global matched 7          32              0.9410   0.7656        0.4779
+                           single  9          34              0.9446   0.7637        0.4738
+  head                     matched 7          32              0.9516   0.7436        0.2985
+                           single  9          34              0.9559   0.7552        0.2990
+N=4 head                       angle[matched] - amplitude +4.61 [+4.05, +5.17] p=2.13e-05   (angle full head - amplitude +4.49 [+4.11, +4.86] p=4.77e-06)
+N=4 head                       angle[single ] - amplitude +4.62 [+4.13, +5.12] p=1.35e-05   (angle full head - amplitude +4.49 [+4.11, +4.86] p=4.77e-06)
+N=4 frozen_head_after_global   angle[matched] - amplitude +4.86 [-0.82, +10.53] p=0.0763   (angle full head - amplitude +6.26 [+2.08, +10.45] p=0.0142)
+N=4 frozen_head_after_global   angle[single ] - amplitude +5.89 [+1.51, +10.27] p=0.0202   (angle full head - amplitude +6.26 [+2.08, +10.45] p=0.0142)
+N=8 head                       angle[matched] - amplitude +1.36 [+0.48, +2.23] p=0.0126   (angle full head - amplitude +2.17 [+1.26, +3.07] p=0.00264)
+N=8 head                       angle[single ] - amplitude +1.78 [+1.00, +2.57] p=0.00323   (angle full head - amplitude +2.17 [+1.26, +3.07] p=0.00264)
+N=8 frozen_head_after_global   angle[matched] - amplitude +3.79 [+3.04, +4.53] p=0.000148   (angle full head - amplitude +4.72 [+3.49, +5.95] p=0.000441)
+N=8 frozen_head_after_global   angle[single ] - amplitude +4.14 [+2.93, +5.35] p=0.000682   (angle full head - amplitude +4.72 [+3.49, +5.95] p=0.000441)
+
+====================================================================================================
+E5 with 1x, 2x and 4x the COBYLA budget (internal accuracy, mean over five seeds)
+====================================================================================================
+mult                        1       2       4
+readout          reps                        
+best_fixed       1     0.8879  0.8872  0.8872
+                 3     0.9033  0.8965  0.9110
+                 5     0.8827  0.9014  0.9118
+                 9     0.9018  0.9109  0.9105
+                 17    0.9007  0.9131  0.9233
+linear_cotrained 1     0.9174  0.9159  0.9159
+                 3     0.9237  0.9234  0.9234
+                 5     0.9283  0.9331  0.9324
+                 9     0.9328  0.9345  0.9365
+                 17    0.9372  0.9413  0.9415
+linear_frozen    1     0.8573  0.8560  0.8560
+                 3     0.8880  0.8747  0.8955
+                 5     0.8947  0.9067  0.9016
+                 9     0.8884  0.9031  0.9112
+                 17    0.9022  0.9084  0.9158
+parity           1     0.7883  0.7887  0.7888
+                 3     0.8524  0.8584  0.8770
+                 5     0.8156  0.8550  0.8672
+                 9     0.8640  0.8854  0.8958
+                 17    0.8818  0.8853  0.8991
+x1: parity 0.7883-0.8818 (reps 9->17 +1.78); co-trained 0.9174-0.9372; co-trained reps1 - parity reps17 +3.56
+x2: parity 0.7887-0.8854 (reps 9->17 -0.01); co-trained 0.9159-0.9413; co-trained reps1 - parity reps17 +3.06
+x4: parity 0.7888-0.8991 (reps 9->17 +0.33); co-trained 0.9159-0.9415; co-trained reps1 - parity reps17 +1.68
+parity reps 1: 4x - 1x budget +0.04 [-0.02, +0.11] p=0.151
+parity reps 5: 4x - 1x budget +5.16 [+1.34, +8.99] p=0.02
+parity reps 9: 4x - 1x budget +3.18 [-0.09, +6.46] p=0.0543
+parity reps 17: 4x - 1x budget +1.73 [+0.41, +3.06] p=0.0221
+
+====================================================================================================
+E4 under three preprocessing variants (mean over five seeds)
+====================================================================================================
+
+internal:
+variant                                baseline  crossfit  within
+N  model                                                         
+4  amplitude|frozen_head_after_global    0.8649    0.8626  0.8595
+   amplitude|global                      0.8243    0.8240  0.8093
+   amplitude|head                        0.8849    0.8862  0.8839
+   angle|frozen_head_after_global        0.9275    0.9270  0.9309
+   angle|global                          0.9065    0.9072  0.9243
+   angle|head                            0.9299    0.9301  0.9378
+   kernel_amplitude|C=1                  0.8978    0.8978  0.8960
+   kernel_amplitude|CV                   0.8971    0.8964  0.8959
+   kernel_angle_ry|C=1                   0.9328    0.9328  0.9380
+   kernel_angle_ry|CV                    0.9489    0.9486  0.9521
+   logreg_xhat|-                         0.9233    0.9233  0.9282
+   logreg_x|-                            0.9262    0.9262  0.9302
+8  amplitude|frozen_head_after_global    0.9032    0.9052  0.9147
+   amplitude|global                      0.8732    0.8731  0.8910
+   amplitude|head                        0.9380    0.9432  0.9481
+   angle|frozen_head_after_global        0.9503    0.9493  0.9537
+   angle|global                          0.9182    0.9163  0.9211
+   angle|head                            0.9588    0.9587  0.9598
+   kernel_amplitude|C=1                  0.9446    0.9449  0.9504
+   kernel_amplitude|CV                   0.9698    0.9696  0.9716
+   kernel_angle_ry|C=1                   0.9565    0.9565  0.9588
+   kernel_angle_ry|CV                    0.9802    0.9804  0.9806
+   logreg_xhat|-                         0.9403    0.9403  0.9417
+   logreg_x|-                            0.9521    0.9523  0.9560
+16 amplitude|frozen_head_after_global    0.9148    0.9190  0.9256
+   amplitude|global                      0.8885    0.8901  0.9008
+   amplitude|head                        0.9501    0.9505  0.9563
+   kernel_amplitude|C=1                  0.9619    0.9619  0.9634
+   kernel_amplitude|CV                   0.9758    0.9759  0.9766
+   kernel_angle_ry|C=1                   0.9589    0.9588  0.9626
+   kernel_angle_ry|CV                    0.9815    0.9813  0.9825
+   logreg_xhat|-                         0.9467    0.9467  0.9486
+   logreg_x|-                            0.9557    0.9557  0.9584
+
+kddtest:
+variant                                baseline  crossfit  within
+N  model                                                         
+4  amplitude|frozen_head_after_global    0.7710    0.7684  0.7540
+   amplitude|global                      0.6855    0.6854  0.6483
+   amplitude|head                        0.8170    0.8163  0.8077
+   angle|frozen_head_after_global        0.7606    0.7601  0.7615
+   angle|global                          0.7483    0.7486  0.7488
+   angle|head                            0.7547    0.7548  0.7566
+   kernel_amplitude|C=1                  0.8383    0.8374  0.8361
+   kernel_amplitude|CV                   0.8376    0.8377  0.8330
+   kernel_angle_ry|C=1                   0.7322    0.7320  0.7394
+   kernel_angle_ry|CV                    0.7503    0.7497  0.7579
+   logreg_xhat|-                         0.7673    0.7673  0.7718
+   logreg_x|-                            0.7654    0.7654  0.7677
+8  amplitude|frozen_head_after_global    0.8069    0.8045  0.8191
+   amplitude|global                      0.7541    0.7462  0.7826
+   amplitude|head                        0.7900    0.7969  0.8037
+   angle|frozen_head_after_global        0.7614    0.7582  0.7607
+   angle|global                          0.7594    0.7548  0.7643
+   angle|head                            0.7499    0.7502  0.7534
+   kernel_amplitude|C=1                  0.7913    0.7917  0.7919
+   kernel_amplitude|CV                   0.8156    0.8156  0.8128
+   kernel_angle_ry|C=1                   0.7480    0.7480  0.7476
+   kernel_angle_ry|CV                    0.7791    0.7825  0.7816
+   logreg_xhat|-                         0.7959    0.7960  0.7889
+   logreg_x|-                            0.7610    0.7609  0.7604
+16 amplitude|frozen_head_after_global    0.8074    0.8122  0.8028
+   amplitude|global                      0.7695    0.7778  0.7715
+   amplitude|head                        0.8117    0.8215  0.7987
+   kernel_amplitude|C=1                  0.8146    0.8150  0.8086
+   kernel_amplitude|CV                   0.7913    0.7902  0.8167
+   kernel_angle_ry|C=1                   0.7606    0.7598  0.7632
+   kernel_angle_ry|CV                    0.7722    0.7717  0.7799
+   logreg_xhat|-                         0.7698    0.7698  0.7676
+   logreg_x|-                            0.7518    0.7519  0.7530
+
+novel_recall:
+variant                                baseline  crossfit  within
+N  model                                                         
+4  amplitude|frozen_head_after_global    0.6252    0.6162  0.6415
+   amplitude|global                      0.5566    0.5564  0.5475
+   amplitude|head                        0.6055    0.6024  0.6312
+   angle|frozen_head_after_global        0.4850    0.4838  0.4810
+   angle|global                          0.4340    0.4363  0.4191
+   angle|head                            0.4513    0.4515  0.4486
+   kernel_amplitude|C=1                  0.7024    0.6990  0.7186
+   kernel_amplitude|CV                   0.6535    0.6496  0.7181
+   kernel_angle_ry|C=1                   0.3245    0.3237  0.3414
+   kernel_angle_ry|CV                    0.4135    0.4111  0.4061
+   logreg_xhat|-                         0.5157    0.5157  0.5172
+   logreg_x|-                            0.5170    0.5170  0.5069
+8  amplitude|frozen_head_after_global    0.6959    0.6827  0.6531
+   amplitude|global                      0.6639    0.6624  0.6057
+   amplitude|head                        0.5504    0.5846  0.5633
+   angle|frozen_head_after_global        0.4440    0.4232  0.4209
+   angle|global                          0.3330    0.3425  0.3735
+   angle|head                            0.2981    0.3019  0.3393
+   kernel_amplitude|C=1                  0.6362    0.6369  0.5779
+   kernel_amplitude|CV                   0.4813    0.4819  0.4522
+   kernel_angle_ry|C=1                   0.3119    0.3123  0.3087
+   kernel_angle_ry|CV                    0.3575    0.3760  0.3498
+   logreg_xhat|-                         0.4932    0.4934  0.4979
+   logreg_x|-                            0.4074    0.4074  0.4055
+16 amplitude|frozen_head_after_global    0.6112    0.6175  0.5864
+   amplitude|global                      0.5352    0.5528  0.5904
+   amplitude|head                        0.6014    0.5916  0.5699
+   kernel_amplitude|C=1                  0.5631    0.5631  0.5442
+   kernel_amplitude|CV                   0.4152    0.4099  0.5498
+   kernel_angle_ry|C=1                   0.3329    0.3320  0.3298
+   kernel_angle_ry|CV                    0.3411    0.3366  0.3820
+   logreg_xhat|-                         0.4957    0.4958  0.4632
+   logreg_x|-                            0.3899    0.3906  0.3805
+baseline N=4: head angle - amplitude internal +4.50 [+4.15, +4.85] p=3.69e-06; novel -15.42 [-18.98, -11.86] p=0.000275; gap to CV ref: angle 1.90 amplitude 1.22
+baseline N=8: head angle - amplitude internal +2.08 [+1.08, +3.08] p=0.00442; novel -25.23 [-36.03, -14.44] p=0.00291; gap to CV ref: angle 2.14 amplitude 3.18
+crossfit N=4: head angle - amplitude internal +4.39 [+4.00, +4.78] p=6.43e-06; novel -15.09 [-18.15, -12.04] p=0.000164; gap to CV ref: angle 1.85 amplitude 1.02
+crossfit N=8: head angle - amplitude internal +1.55 [+0.92, +2.19] p=0.00247; novel -28.27 [-45.47, -11.07] p=0.0103; gap to CV ref: angle 2.18 amplitude 2.64
+within   N=4: head angle - amplitude internal +5.40 [+4.75, +6.04] p=2.03e-05; novel -18.26 [-27.15, -9.37] p=0.00468; gap to CV ref: angle 1.42 amplitude 1.20
+within   N=8: head angle - amplitude internal +1.16 [+0.63, +1.69] p=0.0037; novel -22.40 [-28.57, -16.22] p=0.000546; gap to CV ref: angle 2.08 amplitude 2.35
+
+====================================================================================================
+Angle scale s: angle-RY references (C by CV per s) and circuits
+====================================================================================================
+             internal  kddtest  novel_recall  cv_acc
+N  s                                                
+4  0.250000    0.9489   0.7503        0.4135  0.9518
+   0.500000    0.9529   0.7708        0.4703  0.9573
+   1.000000    0.9467   0.7863        0.4884  0.9535
+   2.000000    0.9236   0.7408        0.3785  0.9275
+   3.141593    0.9077   0.7470        0.3921  0.9127
+8  0.250000    0.9802   0.7791        0.3575  0.9842
+   0.500000    0.9813   0.7922        0.3801  0.9852
+   1.000000    0.9788   0.7923        0.3881  0.9830
+   2.000000    0.9656   0.7728        0.3173  0.9716
+   3.141593    0.9602   0.7534        0.2560  0.9619
+16 0.250000    0.9815   0.7722        0.3411  0.9856
+   0.500000    0.9838   0.7714        0.3135  0.9861
+   1.000000    0.9838   0.7771        0.3590  0.9847
+   2.000000    0.9773   0.7355        0.1763  0.9812
+   3.141593    0.9732   0.7221        0.1184  0.9730
+joint CV choice of s (count over seeds):
+N   s   
+4   0.50    4
+    1.00    1
+8   0.50    3
+    1.00    1
+    0.25    1
+16  0.50    2
+    0.25    2
+    1.00    1
+reference at the jointly chosen (s, C):
+    internal  kddtest  novel_recall
+N                                  
+4     0.9535   0.7801        0.4880
+8     0.9807   0.7961        0.3834
+16    0.9833   0.7743        0.3236
+N=4: amplitude reference (CV) novel recall 0.6531; angle references by s: s=0.25 0.414, s=0.5 0.470, s=1 0.488, s=2 0.378, s=3.14159 0.392
+N=8: amplitude reference (CV) novel recall 0.4816; angle references by s: s=0.25 0.358, s=0.5 0.380, s=1 0.388, s=2 0.317, s=3.14159 0.256
+N=16: amplitude reference (CV) novel recall 0.4152; angle references by s: s=0.25 0.341, s=0.5 0.313, s=1 0.359, s=2 0.176, s=3.14159 0.118
+                    internal  kddtest  novel_recall
+N readout s                                        
+4 global  0.500000    0.9258   0.7533        0.4337
+          1.000000    0.7987   0.5974        0.2821
+          2.000000    0.8194   0.6142        0.4222
+          3.141593    0.8146   0.6121        0.4376
+  head    0.500000    0.9327   0.7568        0.4132
+          1.000000    0.9116   0.7685        0.4611
+          2.000000    0.8949   0.7243        0.3579
+          3.141593    0.8797   0.7284        0.3303
+8 global  0.500000    0.9099   0.7577        0.3761
+          1.000000    0.8341   0.7013        0.4082
+          2.000000    0.8115   0.7251        0.4751
+          3.141593    0.8041   0.6310        0.4625
+  head    0.500000    0.9698   0.7653        0.3500
+          1.000000    0.9592   0.7701        0.3249
+          2.000000    0.9236   0.7471        0.3265
+          3.141593    0.9086   0.7432        0.3310
+
+====================================================================================================
+Record-level error rates of E4 (KDDTest+): FPR on normal traffic, per-type novel recall, recall at a common FPR
+====================================================================================================
+novel types and counts: mscan 996, apache2 737, processtable 685, snmpguess 331, saint 319, mailbomb 293, snmpgetattack 178, httptunnel 133, named 17, ps 15, sendmail 14, xterm 13, xlock 9, xsnoop 4, worm 2, perl 2, sqlattack 2, udpstorm 2
+                                         fpr  attack_recall  known_recall  novel_recall  macro_novel  fpr_at1  novel_at1  attack_at1  fpr_at5  novel_at5  attack_at5
+N  model                                                                                                                                                            
+4  amplitude|frozen_head_after_global  0.071          0.652         0.663         0.625        0.485    0.002      0.170       0.058    0.008      0.260       0.096
+   amplitude|global                    0.071          0.501         0.479         0.557        0.422    0.002      0.158       0.053    0.006      0.254       0.093
+   amplitude|head                      0.061          0.725         0.774         0.605        0.411    0.003      0.185       0.068    0.014      0.308       0.127
+   angle|frozen_head_after_global      0.029          0.601         0.649         0.485        0.324    0.019      0.363       0.555    0.034      0.516       0.613
+   angle|global                        0.022          0.575         0.633         0.434        0.250    0.019      0.381       0.558    0.027      0.507       0.599
+   angle|head                          0.029          0.591         0.649         0.451        0.307    0.018      0.316       0.543    0.037      0.509       0.620
+   kernel_amplitude|C=1                0.064          0.765         0.790         0.702        0.477    0.003      0.180       0.065    0.012      0.292       0.112
+   kernel_amplitude|CV                 0.056          0.757         0.800         0.653        0.406    0.003      0.189       0.075    0.014      0.303       0.134
+   kernel_angle_ry|C=1                 0.014          0.540         0.629         0.325        0.235    0.017      0.360       0.555    0.036      0.493       0.617
+   kernel_angle_ry|CV                  0.066          0.611         0.693         0.414        0.209    0.044      0.343       0.560    0.085      0.489       0.675
+   logreg_xhat|-                       0.036          0.619         0.661         0.516        0.292    0.009      0.168       0.199    0.034      0.509       0.612
+   logreg_x|-                          0.036          0.615         0.656         0.517        0.287    0.015      0.322       0.541    0.035      0.513       0.612
+8  amplitude|frozen_head_after_global  0.064          0.709         0.715         0.696        0.430    0.010      0.162       0.152    0.025      0.478       0.353
+   amplitude|global                    0.063          0.616         0.596         0.664        0.542    0.010      0.084       0.075    0.029      0.358       0.302
+   amplitude|head                      0.053          0.672         0.722         0.550        0.347    0.012      0.250       0.222    0.049      0.534       0.656
+   angle|frozen_head_after_global      0.065          0.630         0.707         0.444        0.300    0.054      0.359       0.583    0.077      0.515       0.671
+   angle|global                        0.031          0.601         0.711         0.333        0.265    0.016      0.129       0.412    0.048      0.473       0.659
+   angle|head                          0.069          0.616         0.747         0.299        0.231    0.061      0.252       0.580    0.084      0.430       0.712
+   kernel_amplitude|C=1                0.077          0.692         0.715         0.636        0.354    0.011      0.256       0.185    0.072      0.630       0.686
+   kernel_amplitude|CV                 0.034          0.702         0.793         0.482        0.319    0.013      0.304       0.263    0.043      0.535       0.733
+   kernel_angle_ry|C=1                 0.054          0.598         0.717         0.312        0.176    0.051      0.308       0.597    0.086      0.561       0.716
+   kernel_angle_ry|CV                  0.081          0.673         0.803         0.358        0.337    0.071      0.300       0.631    0.095      0.484       0.738
+   logreg_xhat|-                       0.081          0.703         0.790         0.493        0.281    0.030      0.240       0.511    0.077      0.472       0.680
+   logreg_x|-                          0.074          0.636         0.731         0.407        0.224    0.053      0.259       0.557    0.081      0.452       0.664
+16 amplitude|frozen_head_after_global  0.049          0.698         0.734         0.611        0.550    0.011      0.248       0.219    0.029      0.494       0.473
+   amplitude|global                    0.058          0.639         0.681         0.535        0.509    0.010      0.133       0.195    0.028      0.350       0.328
+   amplitude|head                      0.036          0.688         0.724         0.600        0.363    0.016      0.361       0.373    0.040      0.612       0.701
+   angle|frozen_head_after_global      0.065          0.623         0.715         0.400        0.282    0.033      0.285       0.557    0.079      0.467       0.669
+   angle|global                        0.025          0.621         0.724         0.372        0.287    0.008      0.146       0.455    0.042      0.476       0.666
+   angle|head                          0.069          0.612         0.739         0.305        0.289    0.057      0.234       0.569    0.086      0.445       0.707
+   kernel_amplitude|C=1                0.036          0.701         0.758         0.563        0.290    0.011      0.335       0.272    0.072      0.618       0.738
+   kernel_amplitude|CV                 0.036          0.661         0.762         0.415        0.296    0.016      0.300       0.308    0.053      0.468       0.699
+   kernel_angle_ry|C=1                 0.024          0.597         0.706         0.333        0.319    0.019      0.301       0.587    0.091      0.575       0.725
+   kernel_angle_ry|CV                  0.062          0.647         0.773         0.341        0.402    0.054      0.277       0.600    0.080      0.456       0.727
+   logreg_xhat|-                       0.077          0.654         0.719         0.496        0.396    0.016      0.206       0.504    0.076      0.497       0.650
+   logreg_x|-                          0.069          0.616         0.710         0.390        0.334    0.044      0.200       0.528    0.083      0.459       0.648
+
+per-type novel recall, co-trained heads and CV references (mean over seeds):
+N                         4                                                                8                                                                16                                                  
+model         amplitude|head angle|head kernel_amplitude|CV kernel_angle_ry|CV amplitude|head angle|head kernel_amplitude|CV kernel_angle_ry|CV amplitude|head angle|head kernel_amplitude|CV kernel_angle_ry|CV
+type                                                                                                                                                                                                            
+apache2                 0.99       0.27                0.87               0.36           0.54       0.03                0.28               0.13           0.72       0.00                0.05               0.30
+httptunnel              0.96       0.72                0.96               0.75           0.95       0.48                0.88               0.50           0.94       0.46                0.67               0.46
+mailbomb                0.46       0.00                0.58               0.01           0.35       0.00                0.12               0.01           0.21       0.00                0.11               0.07
+mscan                   0.57       0.81                0.77               0.78           0.76       0.61                0.77               0.51           0.78       0.67                0.76               0.56
+named                   0.69       0.06                0.51               0.12           0.39       0.11                0.26               0.25           0.35       0.25                0.33               0.27
+perl                    0.00       0.70                0.00               0.40           0.20       0.70                0.50               0.60           0.30       0.80                0.60               1.00
+processtable            0.54       0.39                0.58               0.13           0.54       0.17                0.53               0.50           0.64       0.13                0.45               0.11
+ps                      0.40       0.08                0.21               0.03           0.24       0.17                0.16               0.21           0.21       0.23                0.25               0.35
+saint                   0.88       0.97                0.90               0.94           0.90       0.94                0.95               0.96           0.94       0.95                0.95               0.96
+sendmail                0.37       0.16                0.36               0.06           0.14       0.13                0.20               0.17           0.13       0.14                0.30               0.21
+snmpgetattack           0.13       0.00                0.12               0.04           0.00       0.00                0.01               0.01           0.00       0.00                0.03               0.02
+snmpguess               0.02       0.00                0.03               0.01           0.01       0.00                0.01               0.00           0.01       0.00                0.00               0.01
+sqlattack               0.00       0.40                0.00               0.00           0.20       0.30                0.00               1.00           0.00       0.80                0.10               1.00
+udpstorm                0.50       0.20                0.50               0.00           0.30       0.00                0.50               0.10           0.60       0.00                0.10               0.60
+worm                    0.00       0.00                0.00               0.00           0.00       0.00                0.00               0.00           0.00       0.00                0.00               0.00
+xlock                   0.31       0.00                0.51               0.00           0.31       0.04                0.20               0.18           0.31       0.16                0.16               0.31
+xsnoop                  0.25       0.45                0.25               0.00           0.25       0.20                0.25               0.30           0.35       0.15                0.30               0.35
+xterm                   0.32       0.31                0.15               0.14           0.15       0.28                0.14               0.63           0.05       0.46                0.17               0.65
+
+1-NN agreement on the novel records (co-trained heads):
+              nn_attack_share  recall  agreement  kappa  recall_if_nn_attack  recall_if_nn_normal
+N  arm                                                                                           
+4  amplitude            0.412   0.605      0.589  0.211                0.731                0.510
+   angle                0.389   0.451      0.795  0.581                0.818                0.219
+8  amplitude            0.393   0.550      0.715  0.444                0.840                0.364
+   angle                0.361   0.299      0.847  0.657                0.707                0.070
+16 amplitude            0.395   0.600      0.733  0.487                0.921                0.392
+   angle                0.380   0.305      0.850  0.669                0.705                0.060
+N=4 head angle - amplitude fpr: -3.25 [-4.01, -2.49] p=0.00029
+N=4 head angle - amplitude novel_at5: +20.18 [+18.65, +21.70] p=3.26e-06
+N=4 head angle - amplitude fpr_at5: +2.25 [+2.02, +2.48] p=1.05e-05
+N=4 head angle - amplitude macro_novel: -10.41 [-19.93, -0.90] p=0.0384
+N=8 head angle - amplitude fpr: +1.56 [-1.79, +4.91] p=0.267
+N=8 head angle - amplitude novel_at5: -10.35 [-21.51, +0.80] p=0.0616
+N=8 head angle - amplitude fpr_at5: +3.50 [+0.60, +6.41] p=0.0286
+N=8 head angle - amplitude macro_novel: -11.55 [-27.80, +4.71] p=0.12
+N=16 head angle - amplitude fpr: +3.32 [+2.20, +4.44] p=0.0012
+N=16 head angle - amplitude novel_at5: -16.74 [-27.09, -6.39] p=0.0109
+N=16 head angle - amplitude fpr_at5: +4.63 [+4.36, +4.91] p=1.3e-06
+N=16 head angle - amplitude macro_novel: -7.41 [-16.40, +1.58] p=0.0839
+
+====================================================================================================
+Stronger classical baselines on the inputs of E4 (mean over five seeds)
+====================================================================================================
+       internal                 kddtest                 novel_recall                
+N            4       8       16      4       8       16           4       8       16
+arm                                                                                 
+gboost   0.9664  0.9818  0.9842  0.7836  0.7707  0.7797       0.4025  0.3421  0.3362
+mlp      0.9357  0.9645  0.9632  0.7726  0.7629  0.7626       0.4533  0.3940  0.4269
+rbf      0.9606  0.9829  0.9842  0.7726  0.7790  0.7641       0.3743  0.3442  0.2864
+N=4: angle co-trained head - gboost -3.66 [-4.25, -3.06] p=6.89e-05
+N=4: angle co-trained head - mlp -0.59 [-2.20, +1.02] p=0.366
+N=4: angle co-trained head - rbf -3.08 [-3.53, -2.64] p=4.44e-05
+N=8: angle co-trained head - gboost -2.21 [-2.50, -1.93] p=2.73e-05
+N=8: angle co-trained head - mlp -0.48 [-1.03, +0.08] p=0.077
+N=8: angle co-trained head - rbf -2.32 [-2.69, -1.94] p=6.68e-05
+N=16: angle co-trained head - gboost -2.19 [-2.44, -1.95] p=1.54e-05
+N=16: angle co-trained head - mlp -0.09 [-0.40, +0.22] p=0.462
+N=16: angle co-trained head - rbf -2.19 [-2.53, -1.86] p=5.41e-05
+
+====================================================================================================
+Finite shots, both readouts on the same 2,000 records, 20 draws per budget
+====================================================================================================
+ n        readout  shots  draws  records  exact  sampled_mean  deficit_pts  deficit_sd   ci_lo   ci_hi
+ 8  global_parity    100     20     2000 0.9345        0.9248       0.9750      0.2872  0.8406  1.1094
+ 8  global_parity   1000     20     2000 0.9345        0.9293       0.5200      0.2124  0.4206  0.6194
+ 8  global_parity  10000     20     2000 0.9345        0.9321       0.2350      0.1443  0.1675  0.3025
+ 8  global_parity 100000     20     2000 0.9345        0.9336       0.0950      0.0793  0.0579  0.1321
+ 8 cotrained_head    100     20     2000 0.9610        0.9527       0.8275      0.2603  0.7057  0.9493
+ 8 cotrained_head   1000     20     2000 0.9610        0.9603       0.0650      0.1406 -0.0008  0.1308
+ 8 cotrained_head  10000     20     2000 0.9610        0.9622      -0.1225      0.0881 -0.1637 -0.0813
+ 8 cotrained_head 100000     20     2000 0.9610        0.9610      -0.0025      0.0595 -0.0304  0.0254
+16  global_parity    100     20     2000 0.9180        0.9142       0.3800      0.2741  0.2517  0.5083
+16  global_parity   1000     20     2000 0.9180        0.9166       0.1450      0.1813  0.0602  0.2298
+16  global_parity  10000     20     2000 0.9180        0.9179       0.0125      0.1317 -0.0491  0.0741
+16  global_parity 100000     20     2000 0.9180        0.9178       0.0150      0.0860 -0.0252  0.0552
+16 cotrained_head    100     20     2000 0.9665        0.9447       2.1775      0.2707  2.0508  2.3042
+16 cotrained_head   1000     20     2000 0.9665        0.9650       0.1450      0.1953  0.0536  0.2364
+16 cotrained_head  10000     20     2000 0.9665        0.9660       0.0475      0.0573  0.0207  0.0743
+16 cotrained_head 100000     20     2000 0.9665        0.9664       0.0075      0.0520 -0.0168  0.0318
+
+====================================================================================================
+Further paired tests quoted in the revised manuscript
+====================================================================================================
+E2 N=4: reference (CV) angle-RY - amplitude +5.31 [+4.63, +5.99] p=2.64e-05; angle-phase - amplitude +5.69 [+4.94, +6.44] p=2.95e-05
+E2 N=8: reference (CV) angle-RY - amplitude +0.97 [+0.54, +1.40] p=0.00329; angle-phase - amplitude +1.13 [+0.70, +1.56] p=0.00186
+E2 N=16: reference (CV) angle-RY - amplitude +0.57 [+0.26, +0.88] p=0.00714; angle-phase - amplitude +0.74 [+0.22, +1.26] p=0.017
+E4 N=4: trained advantage - reference advantage (CV) -0.69 [-1.39, +0.01] p=0.0516
+E4 N=4: novel recall, amplitude head - its reference (CV) -4.77 [-10.31, +0.77] p=0.0751; angle head - its reference (CV) +3.77 [-4.79, +12.33] p=0.289
+E4 N=4: angle head - logistic regression on x +0.36 [+0.12, +0.59] p=0.0134; angle head - reference (CV) -1.91 [-2.14, -1.69] p=1.84e-05
+E4 N=4: novel recall, amplitude reference (CV) - logistic regression on xhat +13.75 [+6.44, +21.05] p=0.00641
+E4 N=8: trained advantage - reference advantage (CV) +1.13 [+0.10, +2.16] p=0.0378
+E4 N=8: novel recall, amplitude head - its reference (CV) +6.89 [-12.09, +25.86] p=0.371; angle head - its reference (CV) -5.82 [-15.64, +4.00] p=0.175
+E4 N=8: angle head - logistic regression on x +0.76 [+0.44, +1.07] p=0.00262; angle head - reference (CV) -2.05 [-2.36, -1.74] p=5.32e-05
+E4 N=8: novel recall, amplitude reference (CV) - logistic regression on xhat -1.16 [-10.83, +8.51] p=0.755
+E4 N=16: trained advantage - reference advantage (CV) +0.77 [+0.32, +1.23] p=0.00915
+E4 N=16: novel recall, amplitude head - its reference (CV) +18.48 [+10.45, +26.51] p=0.00308; angle head - its reference (CV) -3.62 [-10.30, +3.06] p=0.207
+E4 N=16: angle head - logistic regression on x +0.65 [+0.25, +1.06] p=0.0107; angle head - reference (CV) -1.92 [-2.10, -1.75] p=6.46e-06
+E4 N=16: novel recall, amplitude reference (CV) - logistic regression on xhat -8.05 [-12.38, -3.72] p=0.00668
+
+E4 novel recall of the references at every C (mean over seeds), amplitude - angle-RY in points:
+encoding         amplitude  angle_ry  amp_minus_angle
+N  C                                                 
+4  0.010000          0.710     0.425           28.491
+   0.031623          0.713     0.407           30.592
+   0.100000          0.717     0.340           37.735
+   0.316228          0.713     0.318           39.547
+   1.000000          0.702     0.325           37.788
+   3.162278          0.668     0.334           33.401
+   10.000000         0.654     0.340           31.402
+   31.622777         0.649     0.339           30.943
+   100.000000        0.649     0.368           28.129
+   316.227766        0.649     0.390           25.912
+   1000.000000       0.649     0.407           24.206
+   3162.277660       0.649     0.394           25.522
+   10000.000000      0.649     0.398           25.160
+8  0.010000          0.641     0.445           19.520
+   0.031623          0.637     0.399           23.811
+   0.100000          0.623     0.348           27.431
+   0.316228          0.617     0.318           29.861
+   1.000000          0.636     0.312           32.436
+   3.162278          0.631     0.312           31.871
+   10.000000         0.614     0.317           29.771
+   31.622777         0.586     0.315           27.138
+   100.000000        0.556     0.352           20.464
+   316.227766        0.526     0.393           13.230
+   1000.000000       0.498     0.366           13.166
+   3162.277660       0.492     0.381           11.125
+   10000.000000      0.472     0.396            7.639
+16 0.010000          0.566     0.442           12.425
+   0.031623          0.617     0.396           22.095
+   0.100000          0.605     0.345           26.029
+   0.316228          0.567     0.340           22.633
+   1.000000          0.563     0.333           23.028
+   3.162278          0.515     0.337           17.809
+   10.000000         0.500     0.333           16.690
+   31.622777         0.459     0.334           12.479
+   100.000000        0.452     0.350           10.224
+   316.227766        0.421     0.343            7.799
+   1000.000000       0.430     0.330           10.032
+   3162.277660       0.418     0.350            6.722
+   10000.000000      0.421     0.329            9.190
+smallest amplitude - angle difference over C: N=4 +24.2, N=8 +7.6, N=16 +6.7
+
+N=4: amplitude head - gboost: novel +20.29 [+17.81, +22.78] p=2.24e-05; KDDTest+ +3.34 [+2.33, +4.35] p=0.000784
+N=4: amplitude head - mlp: novel +15.22 [+8.08, +22.36] p=0.00409; KDDTest+ +4.43 [+2.69, +6.17] p=0.00213
+N=4: amplitude head - rbf: novel +23.11 [+14.68, +31.55] p=0.0016; KDDTest+ +4.44 [+1.81, +7.07] p=0.00942
+N=8: amplitude head - gboost: novel +20.84 [+10.20, +31.47] p=0.00554; KDDTest+ +1.94 [-0.78, +4.65] p=0.119
+N=8: amplitude head - mlp: novel +15.64 [+6.57, +24.72] p=0.00874; KDDTest+ +2.72 [+0.37, +5.06] p=0.0325
+N=8: amplitude head - rbf: novel +20.62 [+6.68, +34.57] p=0.0148; KDDTest+ +1.10 [-2.82, +5.03] p=0.479
+N=16: amplitude head - gboost: novel +26.38 [+18.36, +34.40] p=0.000798; KDDTest+ +2.71 [+1.12, +4.31] p=0.00912
+N=16: amplitude head - mlp: novel +17.32 [+7.98, +26.66] p=0.00675; KDDTest+ +4.43 [+2.58, +6.28] p=0.00266
+N=16: amplitude head - rbf: novel +31.37 [+20.61, +42.13] p=0.00127; KDDTest+ +4.28 [+2.09, +6.47] p=0.00562
+gboost chosen hyperparameters: {'l2_regularization': 0.0, 'learning_rate': 0.3, 'max_leaf_nodes': 15}; {'l2_regularization': 0.0, 'learning_rate': 0.1, 'max_leaf_nodes': 31}; {'l2_regularization': 1.0, 'learning_rate': 0.3, 'max_leaf_nodes': 15}
+mlp chosen hyperparameters: {'alpha': 0.0001, 'hidden_layer_sizes': (128, 128)}; {'alpha': 0.001, 'hidden_layer_sizes': (128, 128)}; {'alpha': 0.01, 'hidden_layer_sizes': (128, 128)}
+rbf chosen hyperparameters: {'C': 100, 'gamma': 0.1}; {'C': 1000, 'gamma': 1.0}; {'C': 10, 'gamma': 1.0}
+
+x1: co-trained (reps 1) - parity (reps 17) +3.56 [+1.63, +5.49] p=0.00685
+x1: co-trained - parity by depth: reps 1 +12.91 [+10.25, +15.58] p=0.000177; reps 3 +7.12 [+0.95, +13.30] p=0.0328; reps 5 +11.27 [+8.93, +13.61] p=0.000181; reps 9 +6.89 [+2.39, +11.38] p=0.0131; reps 17 +5.54 [+3.92, +7.15] p=0.00068
+x2: co-trained (reps 1) - parity (reps 17) +3.06 [+1.39, +4.73] p=0.00709
+x2: co-trained - parity by depth: reps 1 +12.72 [+10.04, +15.40] p=0.000192; reps 3 +6.49 [+1.22, +11.77] p=0.0268; reps 5 +7.81 [+4.58, +11.04] p=0.00256; reps 9 +4.91 [+2.22, +7.59] p=0.00716; reps 17 +5.60 [+4.54, +6.65] p=0.000125
+x4: co-trained (reps 1) - parity (reps 17) +1.68 [+0.26, +3.10] p=0.0306
+x4: co-trained - parity by depth: reps 1 +12.72 [+10.04, +15.39] p=0.00019; reps 3 +4.64 [+0.53, +8.74] p=0.0351; reps 5 +6.53 [+3.34, +9.71] p=0.00474; reps 9 +4.07 [+1.38, +6.77] p=0.0137; reps 17 +4.24 [+3.84, +4.64] p=8.23e-06
+x4 linear_cotrained: reps 17 - reps 1 +2.56 [+1.50, +3.62] p=0.00256
+x4 parity: reps 17 - reps 1 +11.04 [+8.93, +13.15] p=0.000131
+
+====================================================================================================
+Appendix B: references with C = 1, C = 100 and C by cross-validation, and the distances of the circuits
+====================================================================================================
+setting  N    encoding     C1   C100     CV                                    cv_C  gap_parity_C1  gap_parity_C100  gap_parity_CV  gap_head_C1  gap_head_C100  gap_head_CV
+     E2  4   amplitude 0.8939 0.8929 0.8937                10, 10, 10, 31.6228, 100            NaN              NaN            NaN          NaN            NaN          NaN
+     E2  4    angle_ry 0.9312 0.9328 0.9468   3162.28, 3162.28, 10000, 10000, 10000            NaN              NaN            NaN          NaN            NaN          NaN
+     E2  4 angle_phase 0.9328 0.9469 0.9506   3162.28, 3162.28, 10000, 10000, 10000            NaN              NaN            NaN          NaN            NaN          NaN
+     E2  8   amplitude 0.9422 0.9679 0.9701        1000, 1000, 1000, 3162.28, 10000            NaN              NaN            NaN          NaN            NaN          NaN
+     E2  8    angle_ry 0.9541 0.9783 0.9798 100, 316.228, 3162.28, 3162.28, 3162.28            NaN              NaN            NaN          NaN            NaN          NaN
+     E2  8 angle_phase 0.9656 0.9807 0.9814              10, 100, 100, 100, 316.228            NaN              NaN            NaN          NaN            NaN          NaN
+     E2 16   amplitude 0.9606 0.9734 0.9745        1000, 1000, 1000, 3162.28, 10000            NaN              NaN            NaN          NaN            NaN          NaN
+     E2 16    angle_ry 0.9573 0.9803 0.9802    100, 316.228, 1000, 3162.28, 3162.28            NaN              NaN            NaN          NaN            NaN          NaN
+     E2 16 angle_phase 0.9670 0.9836 0.9819     31.6228, 100, 100, 316.228, 316.228            NaN              NaN            NaN          NaN            NaN          NaN
+     E4  4   amplitude 0.8978 0.8963 0.8972                10, 10, 10, 31.6228, 100         7.3586           7.2157         7.2991       1.2820         1.1391       1.2225
+     E4  4    angle_ry 0.9328 0.9350 0.9489   3162.28, 3162.28, 10000, 10000, 10000         2.6315           2.8537         4.2429       0.3016         0.5239       1.9131
+     E4  8   amplitude 0.9446 0.9679 0.9698        1000, 1000, 1000, 3162.28, 10000         7.1324           9.4701         9.6606       0.6509         2.9887       3.1792
+     E4  8    angle_ry 0.9565 0.9786 0.9802 100, 316.228, 3162.28, 3162.28, 3162.28         3.8301           6.0409         6.1996      -0.3215         1.8893       2.0480
+     E4 16   amplitude 0.9619 0.9742 0.9758        1000, 1000, 1000, 3162.28, 10000         7.3427           8.5692         8.7319       1.3098         2.5362       2.6989
+     E4 16    angle_ry 0.9589 0.9810 0.9815    100, 316.228, 1000, 3162.28, 3162.28         4.6120           6.8188         6.8704      -0.3334         1.8734       1.9250
+E1: C=0.01 0.9297, C=0.031623 0.9502, C=0.1 0.9633, C=0.316228 0.9669, C=1 0.9700, C=3.16228 0.9774, C=10 0.9790, C=31.6228 0.9827, C=100 0.9835, C=316.228 0.9841, C=1000 0.9851, C=3162.28 0.9853, C=10000 0.9851
+E4 CV - C=1 (points): amplitude N=4 -0.06, angle_ry N=4 +1.61, amplitude N=8 +2.53, angle_ry N=8 +2.37, amplitude N=16 +1.39, angle_ry N=16 +2.26
+E4 CV - C=100 (points): amplitude N=4 +0.08, angle_ry N=4 +1.39, amplitude N=8 +0.19, angle_ry N=8 +0.16, amplitude N=16 +0.16, angle_ry N=16 +0.05

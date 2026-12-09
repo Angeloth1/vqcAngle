@@ -1,0 +1,6 @@
+[data] src_bytes bands: ['low', 'med']  (zeros: 39.2%)
+  circuits N=8 seed 0 done (1799s)
+  circuits N=8 seed 1 done (1532s)
+  circuits N=8 seed 2 done (9433s)
+  circuits N=8 seed 3 done (826s)
+  circuits N=8 seed 4 done (739s)

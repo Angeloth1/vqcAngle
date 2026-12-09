@@ -1,0 +1,24 @@
+[data] src_bytes bands: ['low', 'med']  (zeros: 39.2%)
+  N=4 seed 0 done (100s)
+  N=4 seed 1 done (74s)
+  N=4 seed 2 done (65s)
+  N=4 seed 3 done (67s)
+  N=4 seed 4 done (95s)
+[data] src_bytes bands: ['low', 'med']  (zeros: 39.2%)
+  N=8 seed 0 done (76s)
+  N=8 seed 1 done (53s)
+  N=8 seed 2 done (53s)
+  N=8 seed 3 done (63s)
+  N=8 seed 4 done (76s)
+[data] src_bytes bands: ['low', 'med']  (zeros: 39.2%)
+  N=16 seed 0 done (81s)
+  N=16 seed 1 done (83s)
+  N=16 seed 2 done (85s)
+  N=16 seed 3 done (85s)
+  N=16 seed 4 done (84s)
+       internal                 kddtest                 novel_recall                
+N            4       8       16      4       8       16           4       8       16
+arm                                                                                 
+gboost   0.9664  0.9818  0.9842  0.7836  0.7707  0.7797       0.4025  0.3421  0.3362
+mlp      0.9357  0.9645  0.9632  0.7726  0.7629  0.7626       0.4533  0.3940  0.4269
+rbf      0.9606  0.9829  0.9842  0.7726  0.7790  0.7641       0.3743  0.3442  0.2864

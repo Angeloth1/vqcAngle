@@ -1,0 +1,18 @@
+[data] src_bytes bands: ['low', 'med']  (zeros: 39.2%)
+  N=4 seed 0 done (12s)
+  N=4 seed 1 done (4s)
+  N=4 seed 2 done (8s)
+  N=4 seed 3 done (9s)
+  N=4 seed 4 done (10s)
+[data] src_bytes bands: ['low', 'med']  (zeros: 39.2%)
+  N=8 seed 0 done (479s)
+  N=8 seed 1 done (465s)
+  N=8 seed 2 done (515s)
+  N=8 seed 3 done (423s)
+  N=8 seed 4 done (402s)
+head                        matched  single
+N readout                                  
+4 frozen_head_after_global   0.9134  0.9238
+  head                       0.9311  0.9312
+8 frozen_head_after_global   0.9410  0.9446
+  head                       0.9516  0.9559

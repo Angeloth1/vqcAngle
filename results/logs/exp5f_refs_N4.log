@@ -1,0 +1,6 @@
+[data] src_bytes bands: ['low', 'med']  (zeros: 39.2%)
+  refs N=4 seed 0: joint CV picks s = 0.5 (533s)
+  refs N=4 seed 1: joint CV picks s = 0.5 (339s)
+  refs N=4 seed 2: joint CV picks s = 0.5 (446s)
+  refs N=4 seed 3: joint CV picks s = 1 (356s)
+  refs N=4 seed 4: joint CV picks s = 0.5 (396s)

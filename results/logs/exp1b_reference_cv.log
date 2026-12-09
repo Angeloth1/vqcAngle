@@ -1,0 +1,22 @@
+[data] src_bytes bands: ['low', 'med']  (zeros: 39.2%)
+  fold 0 done (50s)
+  fold 1 done (108s)
+  fold 2 done (194s)
+  fold 3 done (291s)
+  fold 4 done (397s)
+  C =      0.01: cv 0.9332  internal 0.9297  (15s)
+  C =  0.031623: cv 0.9498  internal 0.9502  (23s)
+  C =       0.1: cv 0.9643  internal 0.9633  (34s)
+  C =  0.316228: cv 0.9694  internal 0.9669  (26s)
+  C =         1: cv 0.9718  internal 0.9700  (23s)
+  C =   3.16228: cv 0.9767  internal 0.9774  (20s)
+  C =        10: cv 0.9798  internal 0.9790  (21s)
+  C =   31.6228: cv 0.9826  internal 0.9827  (20s)
+  C =       100: cv 0.9847  internal 0.9835  (24s)
+  C =   316.228: cv 0.9868  internal 0.9841  (24s)
+  C =      1000: cv 0.9870  internal 0.9851  (35s)
+  C =   3162.28: cv 0.9879  internal 0.9853  (74s)
+  C =     10000: cv 0.9882  internal 0.9851  (146s)
+CV picks C = 10000; written to /mnt/Main/src/ship/vqcAngle/results/exp1b_reference_cv.csv
+  C = 1 against tables/reference_full_split.csv: max |diff| 1.11e-16
+  C = 100 against tables/reference_full_split.csv: max |diff| 5.55e-17

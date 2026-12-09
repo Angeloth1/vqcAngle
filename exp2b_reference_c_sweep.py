@@ -1,5 +1,5 @@
 """
-EXPERIMENT 2b -- How the attainable reference depends on the SVM soft margin C (paper: E2 and E4 references).
+EXPERIMENT 2b -- How the empirical reference depends on the SVM soft margin C (paper: E2 and E4 references).
 
 Why
 The paper reports the fidelity-kernel SVM reference at two fixed values, C = 1 (scikit-learn default)

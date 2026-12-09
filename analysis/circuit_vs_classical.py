@@ -3,7 +3,7 @@ Trained circuits of the matched comparison (E5) against the classical models on 
 
 For every N, metric and circuit arm, the circuit is compared, paired by seed (same 2,000 training records), with
   * logistic regression on the same input   (x for the angle arm, x_hat for the amplitude arm)
-  * the fidelity-kernel SVM of its own encoding, C = 1 and C = 100 (the attainable reference)
+  * the fidelity-kernel SVM of its own encoding, C = 1 and C = 100 (the empirical reference of the first version)
 The 16-qubit angle circuit exists for seed 0 only; it is compared with the seed-0 value of each baseline.
 
     .venv/bin/python analysis/circuit_vs_classical.py

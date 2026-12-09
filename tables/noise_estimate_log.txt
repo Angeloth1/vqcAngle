@@ -1,0 +1,27 @@
+first-order noise model at N = 16: f = (1 - eps2)^g (1 - 2 eps_r)^|S|; head |S| = 2
+
+Table 4 (fraction of the noiseless signal that reaches the readout):
+encoding          amplitude        angle      
+readout              parity  head parity  head
+processor                                     
+IBM Heron              0.76  0.80   0.57  0.86
+Google Willow          0.79  0.81   0.71  0.88
+Quantinuum Helios      0.96  0.96   0.96  0.97
+
+exact values:
+        processor  encoding  two_qubit_gates readout  qubits_read  signal_fraction  shot_factor
+        IBM Heron amplitude               54  parity            4           0.7562       1.7486
+        IBM Heron amplitude               54    head            2           0.8021       1.5544
+        IBM Heron     angle               30  parity           16           0.5708       3.0691
+        IBM Heron     angle               30    head            2           0.8618       1.3463
+    Google Willow amplitude               54  parity            4           0.7862       1.6179
+    Google Willow amplitude               54    head            2           0.8110       1.5205
+    Google Willow     angle               30  parity           16           0.7065       2.0036
+    Google Willow     angle               30    head            2           0.8779       1.2975
+Quantinuum Helios amplitude               44  parity            4           0.9615       1.0816
+Quantinuum Helios amplitude               44    head            2           0.9635       1.0773
+Quantinuum Helios     angle               30  parity           16           0.9608       1.0833
+Quantinuum Helios     angle               30    head            2           0.9743       1.0534
+
+shots needed for the same precision on IBM Heron, parity readout (1 / f^2): angle 3.07x, amplitude 1.75x
+Quantinuum Helios: smallest fraction 0.9608 (text: 'more than 0.96' with either readout)

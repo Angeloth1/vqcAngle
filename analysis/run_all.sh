@@ -14,10 +14,13 @@ $PY analysis/extra_contrasts.py > tables/extra_contrasts_log.txt 2>&1
 $PY analysis/notebook_recheck.py > /dev/null 2>&1               # stage 1: checkpoints, head-shot recomputation (~2 min)
 $PY analysis/notebook_recheck.py --ladder-only > /dev/null 2>&1 # stage 2: angle-arm decomposition (~1.5 min)
 $PY analysis/resources.py > /dev/null
+$PY analysis/noise_estimate.py > /dev/null                      # first-order noise estimate, Table 4 (needs resources.csv)
 $PY analysis/analyze_gapfill.py > /dev/null                     # exp5 / exp6 / exp3b statistics and reproduction checks
 $PY analysis/circuit_vs_classical.py > /dev/null                # E4 circuits against logistic regression and the references
 $PY analysis/reference_c_sensitivity.py > /dev/null           # the reference against the soft margin C (exp2b)
 $PY analysis/pvalue_index.py > /dev/null                      # every p-value of the paper with its test (Appendix A)
+$PY analysis/r3_robustness.py > /dev/null                     # controls of the revision, Appendix B (tables/r3_*)
+$PY analysis/r3_figure_data.py > /dev/null                    # reference values of Figures 3b-7 and Table 3
 $PY analysis/novel_mechanism.py > /dev/null 2>&1                # out-of-distribution diagnostics (~1 min)
 $PY analysis/novel_mechanism.py --nn > /dev/null 2>&1
 $PY analysis/make_tables.py > /dev/null

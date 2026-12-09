@@ -1,0 +1,6 @@
+[data] src_bytes bands: ['low', 'med']  (zeros: 39.2%)
+  x2 seed 0 done (198s)
+  x2 seed 1 done (198s)
+  x2 seed 2 done (147s)
+  x2 seed 3 done (152s)
+  x2 seed 4 done (167s)

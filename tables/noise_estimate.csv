@@ -1,0 +1,13 @@
+processor,eps2,eps_r,topology,encoding,qubits,two_qubit_gates,readout,qubits_read,signal_fraction,shot_factor
+IBM Heron,0.00299,0.0145,linear chain,amplitude,4,54,parity,4,0.7562244103971085,1.7486327824260066
+IBM Heron,0.00299,0.0145,linear chain,amplitude,4,54,head,2,0.8020699252547445,1.5544456278397316
+IBM Heron,0.00299,0.0145,linear chain,angle,16,30,parity,16,0.5708120171312879,3.0691194026519497
+IBM Heron,0.00299,0.0145,linear chain,angle,16,30,head,2,0.861834526992698,1.3463321669646409
+Google Willow,0.0033,0.0077,linear chain,amplitude,4,54,parity,4,0.7861765251189754,1.6179304785746194
+Google Willow,0.0033,0.0077,linear chain,amplitude,4,54,head,2,0.8109618215160798,1.5205446660115323
+Google Willow,0.0033,0.0077,linear chain,angle,16,30,parity,16,0.70646565085249,2.003631719401846
+Google Willow,0.0033,0.0077,linear chain,angle,16,30,head,2,0.8779169027858799,1.2974576127918094
+Quantinuum Helios,0.0008,0.0005,all-to-all,amplitude,4,44,parity,4,0.9615429079959581,1.0815899967494564
+Quantinuum Helios,0.0008,0.0005,all-to-all,amplitude,4,44,head,2,0.9634688822916592,1.0772701219771608
+Quantinuum Helios,0.0008,0.0005,all-to-all,angle,16,30,parity,16,0.9607725193569245,1.0833252227149213
+Quantinuum Helios,0.0008,0.0005,all-to-all,angle,16,30,head,2,0.9743247560699616,1.0533980865146813

@@ -1,0 +1,14 @@
+[data] src_bytes bands: ['low', 'med']  (zeros: 39.2%)
+  seed 0: parity 0.8266 (stored 0.8266)  calibrated_q0 0.8819  calibrated_global 0.6793  cotrained_q0 0.8920  (8s)
+  seed 1: parity 0.8329 (stored 0.8329)  calibrated_q0 0.8387  calibrated_global 0.6041  cotrained_q0 0.9246  (9s)
+  seed 2: parity 0.8492 (stored 0.8492)  calibrated_q0 0.8670  calibrated_global 0.7503  cotrained_q0 0.8871  (12s)
+  seed 3: parity 0.8748 (stored 0.8748)  calibrated_q0 0.8845  calibrated_global 0.5184  cotrained_q0 0.9153  (11s)
+  seed 4: parity 0.8968 (stored 0.8968)  calibrated_q0 0.9057  calibrated_global 0.5364  cotrained_q0 0.9057  (11s)
+                               internal          ... novel_recall        
+                                   mean     std  ...         mean     std
+mode         readout                             ...                     
+cotrained    cotrained_q0        0.9049  0.0156  ...       0.5790  0.0422
+frozen_theta calibrated_global   0.6177  0.0975  ...       0.2432  0.1512
+             calibrated_q0       0.8756  0.0248  ...       0.6536  0.0860
+
+[3 rows x 6 columns]

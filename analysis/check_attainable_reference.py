@@ -1,5 +1,5 @@
 """
-Numerical checks of the four steps behind the attainable reference (Section 3.2).
+Numerical checks of the four steps behind the empirical reference (Section 3.2; called the attainable reference in the first version).
 
   1. A circuit that encodes once and measures an observable is linear in rho(x):
      f(x) = <phi(x)| U^dag O U |phi(x)> = Tr[M rho(x)],  M = U^dag O U.

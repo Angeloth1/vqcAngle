@@ -1,5 +1,5 @@
 """
-Attainable reference of the anchor circuit (E1) on the records of E1.
+Empirical reference of the anchor circuit (E1) on the records of E1.
 
 E1 trains the published four-qubit circuit on the full training partition (20,153 records)
 and scores it on the full internal partition (5,039 records), KDDTest+ (22,544) and the
